@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212b;--paper:#f4f6f7;--card:#fff;--line:#d9e0e4;--slate:#5c6b77;--cobalt:#2a4bd7;--green:#178a63;--amber:#b7791f;--red:#b8432f;--tint:#e8edfb}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf1;--paper:#10161c;--card:#18212a;--line:#2b3742;--slate:#97a6b2;--cobalt:#7b95ff;--green:#4cc79b;--amber:#e0b04f;--red:#ef8a76;--tint:#1d2a52}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:28px 22px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.03em;margin-bottom:4px}
+.tag{color:var(--slate);font-size:14px;margin:0 0 28px}
+nav{display:flex;flex-direction:column;gap:2px;position:relative}
+nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;color:var(--slate);font-weight:500}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+nav button .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+nav button.active{background:var(--tint);color:var(--ink)}
+nav button.active .n{border-color:var(--cobalt);color:var(--cobalt)}
+nav button.done .n{background:var(--green);border-color:var(--green);color:#fff}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+main{padding:36px clamp(20px,5vw,64px);max-width:980px;width:100%}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
+h2{font-size:18px;margin:28px 0 10px}
+.lead{color:var(--slate);max-width:62ch;margin:0 0 24px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;background:var(--card);cursor:pointer}
+.drop.over{border-color:var(--cobalt);background:var(--tint)}
+.btn{all:unset;cursor:pointer;background:var(--cobalt);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;display:inline-block;margin-top:14px}
+@media (prefers-color-scheme:dark){.btn{color:#10161c}}
+.btn.ghost{background:none;color:var(--cobalt);border:1.5px solid var(--cobalt)}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:4px 12px;border-radius:99px;background:var(--tint);font-size:14px;font-weight:500}
+.chip.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}.chip.bad{background:color-mix(in srgb,var(--red) 18%,transparent)}
+.muted{color:var(--slate);font-size:14px}
+.err{color:var(--red);font-weight:500;margin-top:12px}
+.q{margin-bottom:18px}.q b{display:block;margin-bottom:6px}
+.q label{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer;background:var(--card)}
+.q label:has(input:checked){border-color:var(--cobalt);background:var(--tint)}
+.q input{margin-right:8px}
+.qtext{white-space:pre-wrap;font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;white-space:pre-wrap}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.skillhd{font-size:13px;color:var(--cobalt);font-weight:700;margin:20px 0 6px}
+.match{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.score{font-size:30px;font-weight:800;letter-spacing:-.03em;text-align:right;line-height:1}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.row{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row small{color:var(--slate)}
+.big{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.phase{border-left:3px solid var(--cobalt);padding:2px 0 2px 16px;margin:0 0 18px}
+.phase h3{margin:0;font-size:16px}
+ul{margin:6px 0;padding-left:20px}
+@media (max-width:820px){body{grid-template-columns:1fr}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);padding:16px}nav{flex-direction:row;overflow-x:auto}nav button span.t{display:none}.row{grid-template-columns:110px 1fr 70px}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">SkillSync</div>
+  <p class="tag">From resume to the right role.</p>
+  <nav id="nav" aria-label="Steps"></nav>
+</aside>
+<main>
+  <section class="panel active" id="p-upload">
+    <h1>Start with your resume</h1>
+    <p class="lead">Upload a PDF or DOCX. SkillSync reads your education, experience, projects and certifications, then builds your skill profile.</p>
+    <label class="drop" id="drop" for="file"><b>Drop your resume here</b><br><span class="muted">or click to choose a file (PDF or DOCX, up to 5 MB)</span></label>
+    <input type="file" id="file" accept=".pdf,.docx" hidden>
+    <div id="upload-out"></div>
+  </section>
+
+  <section class="panel" id="p-skills">
+    <h1>Your skills</h1>
+    <p class="lead">Skills found in your resume, grouped by area. Take the assessment next to verify them.</p>
+    <div id="skills-out"></div>
+  </section>
+
+  <section class="panel" id="p-assess">
+    <h1>Skill assessment</h1>
+    <p class="lead">Pick a skill and answer 5 to 8 adaptive questions. Each answer sets the difficulty of the next one, so the score reflects how far you can go. Verified scores replace unverified resume claims in your gap analysis.</p>
+    <div id="assess-out"></div>
+  </section>
+
+  <section class="panel" id="p-match">
+    <h1>Top 5 job matches</h1>
+    <p class="lead">Your profile and each job description are compared with sentence embeddings and cosine similarity, then adjusted for required-skill overlap.</p>
+    <div id="match-out"></div>
+  </section>
+
+  <section class="panel" id="p-gaps">
+    <h1>Skill gaps</h1>
+    <p class="lead" id="gap-lead">Pick a job from your matches to see what stands between you and the role.</p>
+    <div id="gaps-out"></div>
+  </section>
+
+  <section class="panel" id="p-report">
+    <h1>Career report</h1>
+    <p class="lead">A learning roadmap, certifications and project ideas for your chosen role.</p>
+    <div id="report-out"></div>
+  </section>
+</main>
+
+<script>
+const STEPS=[["upload","Upload resume"],["skills","View skills"],["assess","Take assessment"],["match","Job matches"],["gaps","Skill gaps"],["report","AI report"]];
+const S={cid:null,jobId:null,done:new Set(),matches:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=(a,c="")=>`<div class="chips">${a.map(x=>`<span class="chip ${c}">${esc(x)}</span>`).join("")||'<span class="muted">None</span>'}</div>`;
+const color=v=>v>=70?"var(--green)":v>=40?"var(--amber)":"var(--red)";
+const bar=(v,c=color(v))=>`<div class="bar"><i style="width:${v}%;background:${c}"></i></div>`;
+
+async function api(path,opts){
+  const r=await fetch(path,opts);let d={};try{d=await r.json()}catch{}
+  if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Request failed ("+r.status+")");
+  return d;
+}
+const busy=(el,on)=>el&&el.setAttribute("aria-busy",on);
+
+function renderNav(active){
+  $("nav").innerHTML=STEPS.map(([k,l],i)=>{
+    const locked=i>0&&!S.cid;
+    return `<button data-k="${k}" class="${k===active?"active":""} ${S.done.has(k)?"done":""}" ${locked?"disabled":""}><span class="n">${S.done.has(k)?"✓":i+1}</span><span class="t">${l}</span></button>`}).join("");
+  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.k));
+}
+function go(k){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+k));
+  renderNav(k);
+  if(k==="assess")loadAssessment();
+  if(k==="match")loadMatches();
+  if(k==="gaps")loadGaps();
+  if(k==="report")loadReport();
+}
+
+/* Upload */
+const drop=$("drop"),file=$("file");
+["dragover","dragenter"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{if(e.dataTransfer.files[0])upload(e.dataTransfer.files[0])});
+file.onchange=()=>file.files[0]&&upload(file.files[0]);
+
+async function upload(f){
+  const out=$("upload-out");out.innerHTML='<p class="muted">Reading your resume…</p>';
+  try{
+    const fd=new FormData();fd.append("file",f);
+    const u=await api("/upload-resume",{method:"POST",body:fd});
+    S.cid=u.candidate_id;S.done=new Set(["upload"]);S.jobId=null;
+    const sk=await api("/extract-skills",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({candidate_id:S.cid})});
+    const sec=(t,a)=>`<h2>${t}</h2>`+(a.length?`<div class="card"><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:'<p class="muted">Nothing detected. Check that your resume has a clearly labelled section.</p>');
+    out.innerHTML=`<div class="card"><b>${esc(u.name||u.filename)}</b><div class="muted">${esc(u.email||"No email found")} · ${sk.skills.length} skills detected</div></div>`
+      +sec("Education",u.education)+sec("Experience",u.experience)+sec("Projects",u.projects)+sec("Certifications",u.certifications)
+      +'<button class="btn" id="to-skills">View skills</button>';
+    $("to-skills").onclick=()=>{S.done.add("skills");renderSkills(sk);go("skills")};
+    renderSkills(sk);renderNav("upload");
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+function renderSkills(sk){
+  const cats=Object.entries(sk.skills_by_category);
+  $("skills-out").innerHTML=(cats.length?cats.map(([c,a])=>`<div class="card"><b>${esc(c)}</b><div style="margin-top:8px">${chips(a)}</div></div>`).join(""):'<p class="err">No known skills detected. Add a "Skills" section to your resume and upload again.</p>')
+    +(sk.entities&&sk.entities.ORG?`<h2>Organisations mentioned</h2>${chips(sk.entities.ORG)}`:"")
+    +'<button class="btn" id="to-assess">Take assessment</button>';
+  $("to-assess").onclick=()=>go("assess");
+}
+
+/* Assessment (adaptive, one skill at a time) */
+const H={"Content-Type":"application/json"};
+async function loadAssessment(){
+  const out=$("assess-out");out.innerHTML='<p class="muted">Loading…</p>';
+  try{
+    const {skills}=await api(`/assessment/skills?candidate_id=${S.cid}`);
+    if(!skills.length){out.innerHTML='<p class="muted">No skills to test yet. Upload a resume that lists your skills.</p>';return}
+    out.innerHTML=skills.map(s=>`<div class="card match"><div><b>${esc(s.name)}</b><div class="muted">${s.score!=null?`${esc(s.level)} · ${s.score}% · ${esc(s.confidence)} confidence`:s.testable?"Not tested yet":"Add a Gemini API key to generate questions for this skill"}</div></div><div><button class="btn ghost" data-skill="${esc(s.name)}" ${s.testable?"":"disabled"}>${s.score!=null?"Retake":"Start test"}</button></div></div>`).join("")
+      +'<button class="btn" id="to-match">See job matches</button>';
+    out.querySelectorAll("[data-skill]").forEach(b=>b.onclick=()=>runTest(b.dataset.skill));
+    $("to-match").onclick=()=>go("match");
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+async function runTest(skill){
+  const out=$("assess-out");out.innerHTML=`<p class="muted">Preparing ${esc(skill)} questions… the first test for a skill can take up to 30 seconds while they are generated.</p>`;
+  try{
+    const st=await api("/assessment",{method:"POST",headers:H,body:JSON.stringify({candidate_id:S.cid,skill})});
+    showQ(skill,st.session_id,st.question,st.progress);
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back to skills</button>`;$("back").onclick=loadAssessment}
+}
+function showQ(skill,sid,q,p){
+  const out=$("assess-out");
+  out.innerHTML=`<div class="muted">${esc(skill)} · question ${p.answered+1} of up to ${p.max}</div><div style="margin:8px 0 14px">${bar(Math.round(p.answered/p.max*100),"var(--cobalt)")}</div>
+    <div class="card"><div class="qtext">${esc(q.question)}</div><div style="margin-top:14px">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  out.querySelectorAll(".opt").forEach(b=>b.onclick=()=>sendAnswer(skill,sid,q,+b.dataset.i));
+}
+async function sendAnswer(skill,sid,q,i){
+  const opts=document.querySelectorAll(".opt");opts.forEach(b=>b.disabled=true);
+  try{
+    const r=await api("/assessment/answer",{method:"POST",headers:H,body:JSON.stringify({session_id:sid,question_id:q.id,answer:i})});
+    opts[r.correct_answer].classList.add("right");if(!r.correct)opts[i].classList.add("wrong");
+    $("fb").innerHTML=`<p><b>${r.correct?"Correct.":"Not quite."}</b> ${esc(r.explanation)}</p><button class="btn" id="nxt">${r.done?"See result":"Next question"}</button>`;
+    $("nxt").onclick=()=>r.done?showResult(r.result):showQ(skill,sid,r.next_question,r.progress);
+  }catch(e){$("fb").innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back to skills</button>`;$("back").onclick=loadAssessment}
+}
+function showResult(r){
+  S.done.add("assess");renderNav("assess");
+  const bd=r.by_difficulty;
+  $("assess-out").innerHTML=`<div class="card"><b>${esc(r.skill)}</b><div class="big" style="color:${color(r.score)}">${r.score}%</div>
+    <div>${esc(r.level)} · ${esc(r.confidence)} confidence</div>
+    <div class="muted" style="margin-top:6px">${r.correct} of ${r.total} correct · easy ${bd.easy.correct}/${bd.easy.total} · medium ${bd.medium.correct}/${bd.medium.total} · hard ${bd.hard.correct}/${bd.hard.total}</div></div>
+    <button class="btn" id="more">Test another skill</button>`;
+  $("more").onclick=loadAssessment;
+}
+
+/* Matches */
+async function loadMatches(){
+  const out=$("match-out");out.innerHTML='<p class="muted">Comparing your profile with 100+ jobs… the first run downloads the embedding model.</p>';
+  try{
+    const {matches}=await api(`/match-jobs?candidate_id=${S.cid}`);S.matches=matches;S.done.add("match");renderNav("match");
+    out.innerHTML=matches.map(m=>`<div class="card"><div class="match"><div><b>${esc(m.title)}</b><div class="muted">${esc(m.company)} · ${esc(m.location)} · ${esc(m.domain)}</div></div><div class="score" style="color:${color(m.match_score)}">${m.match_score}%</div></div>
+      <div style="margin:10px 0">${bar(m.match_score)}</div>
+      <div class="muted">Semantic similarity ${m.similarity}% · Required-skill overlap ${m.skill_overlap}%</div>
+      <div style="margin-top:8px">${chips(m.matched_skills,"ok")}${m.missing_skills.length?`<div style="margin-top:6px">${chips(m.missing_skills,"bad")}</div>`:""}</div>
+      <button class="btn ghost" data-job="${m.job_id}">Analyse gaps for this role</button></div>`).join("");
+    out.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{S.jobId=+b.dataset.job;go("gaps")});
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+
+/* Gaps */
+async function loadGaps(){
+  const out=$("gaps-out");out.innerHTML='<p class="muted">Analysing…</p>';
+  try{
+    const g=await api(`/skill-gaps?candidate_id=${S.cid}`+(S.jobId?`&job_id=${S.jobId}`:""));
+    S.jobId=g.job_id;S.done.add("gaps");renderNav("gaps");
+    $("gap-lead").textContent=`${g.job_title} at ${g.company}`;
+    out.innerHTML=`<div class="card"><div class="big" style="color:${color(g.readiness_score)}">${g.readiness_score}%</div><div class="muted">role readiness · overall gap ${g.overall_gap_score}%</div></div>
+      <div class="card">`+g.details.map(d=>`<div class="row"><div><b>${esc(d.skill)}</b><br><small>${d.type}${d.verified?" · verified":" · from resume"}</small></div>${bar(d.proficiency)}<span style="color:${d.status==="strong"?"var(--green)":d.status==="weak"?"var(--amber)":"var(--red)"};font-weight:700">${d.status==="missing"?"Missing":d.gap_score+"% gap"}</span></div>`).join("")+`</div>
+      <button class="btn" id="to-report">Generate career report</button>`;
+    $("to-report").onclick=()=>go("report");
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+
+/* Report */
+async function loadReport(){
+  const out=$("report-out");out.innerHTML='<p class="muted">Writing your report…</p>';
+  try{
+    const d=await api(`/career-report?candidate_id=${S.cid}`+(S.jobId?`&job_id=${S.jobId}`:""));
+    const r=d.report;S.done.add("report");renderNav("report");
+    out.innerHTML=`<div class="card"><b>${esc(d.job.title)} · ${esc(d.job.company)}</b><p>${esc(r.summary)}</p><div class="muted">Source: ${esc(r.source)}</div></div>
+      <h2>Strengths</h2>${chips(r.strengths||[],"ok")}
+      <h2>Learning roadmap</h2>${(r.roadmap||[]).map(p=>`<div class="phase"><h3>${esc(p.phase)} <span class="muted">· ${esc(p.duration)}</span></h3><div class="muted">${esc(p.focus)}</div><ul>${(p.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`).join("")}
+      <h2>Certifications</h2>${(r.certifications||[]).map(c=>`<div class="card"><b>${esc(c.name)}</b> <span class="muted">${esc(c.provider)}</span><div>${esc(c.why)}</div></div>`).join("")}
+      <h2>Project ideas</h2>${(r.projects||[]).map(p=>`<div class="card"><b>${esc(p.title)}</b><div>${esc(p.description)}</div><div style="margin-top:6px">${chips(p.skills||[])}</div></div>`).join("")}
+      <h2>Guidance</h2><div class="card">${esc(r.guidance)}</div>`;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+}
+renderNav("upload");
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Run these in PowerShell, from inside this folder (the one containing main.py):
+
+  py -3.12 -m venv venv
+  venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  python -m spacy download en_core_web_sm
+  Set-Content .env "GEMINI_API_KEY=your_key_here"
+  uvicorn main:app --reload
+
+Then open http://127.0.0.1:8000
+Next time, only: venv\Scripts\Activate.ps1  then  uvicorn main:app --reload

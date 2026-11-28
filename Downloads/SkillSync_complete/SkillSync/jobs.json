@@ -1,0 +1,2283 @@
+[
+  {
+    "id": 1,
+    "title": "Junior Data Analyst",
+    "company": "Northwind Digital",
+    "domain": "Data Analyst",
+    "level": "Junior",
+    "location": "Hyderabad",
+    "description": "Northwind Digital is hiring a Junior Data Analyst (0-2 years experience) to turn raw business data into dashboards, reports and decisions. You will work with SQL, Python, Data Visualization, Excel, Statistics, Pandas and Power BI, collaborate with product and engineering teams, and deliver measurable results. Nice to have: ETL.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Data Visualization",
+      "Excel",
+      "Statistics",
+      "Pandas",
+      "Power BI"
+    ],
+    "preferred_skills": [
+      "ETL"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Associate Business Data Analyst",
+    "company": "Sparrow Commerce",
+    "domain": "Data Analyst",
+    "level": "Associate",
+    "location": "Pune",
+    "description": "Sparrow Commerce is hiring a Associate Business Data Analyst (1-3 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Python, SQL, Data Visualization, Excel, Statistics, Power BI and Data Cleaning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: NumPy.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Data Visualization",
+      "Excel",
+      "Statistics",
+      "Power BI",
+      "Data Cleaning"
+    ],
+    "preferred_skills": [
+      "NumPy"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Product Analyst",
+    "company": "Lumen AI",
+    "domain": "Data Analyst",
+    "level": "Mid",
+    "location": "Chennai",
+    "description": "Lumen AI is hiring a Product Analyst (2-5 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Python, SQL, Data Visualization, Statistics, Excel, MySQL and A/B Testing, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Communication.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Data Visualization",
+      "Statistics",
+      "Excel",
+      "MySQL",
+      "A/B Testing"
+    ],
+    "preferred_skills": [
+      "Communication"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Senior BI Analyst",
+    "company": "Vertex Mobility",
+    "domain": "Data Analyst",
+    "level": "Senior",
+    "location": "Mumbai",
+    "description": "Vertex Mobility is hiring a Senior BI Analyst (5-8 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Excel, Statistics, Python, Data Visualization, Data Cleaning and ETL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Tableau.",
+    "required_skills": [
+      "Excel",
+      "Statistics",
+      "Python",
+      "Data Visualization",
+      "Data Cleaning",
+      "ETL"
+    ],
+    "preferred_skills": [
+      "Tableau"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Lead Marketing Analyst",
+    "company": "Kite & Co.",
+    "domain": "Data Analyst",
+    "level": "Lead",
+    "location": "Delhi NCR",
+    "description": "Kite & Co. is hiring a Lead Marketing Analyst (8+ years experience) to turn raw business data into dashboards, reports and decisions. You will work with Statistics, SQL, Excel, Data Visualization, A/B Testing and Tableau, collaborate with product and engineering teams, and deliver measurable results. Nice to have: ETL, Data Cleaning, NumPy.",
+    "required_skills": [
+      "Statistics",
+      "SQL",
+      "Excel",
+      "Data Visualization",
+      "A/B Testing",
+      "Tableau"
+    ],
+    "preferred_skills": [
+      "ETL",
+      "Data Cleaning",
+      "NumPy"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Junior Data Analyst",
+    "company": "Meridian Health IT",
+    "domain": "Data Analyst",
+    "level": "Junior",
+    "location": "Remote (India)",
+    "description": "Meridian Health IT is hiring a Junior Data Analyst (0-2 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Statistics, SQL, Data Visualization, Excel, ETL and Data Cleaning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: NumPy, Tableau, Communication.",
+    "required_skills": [
+      "Statistics",
+      "SQL",
+      "Data Visualization",
+      "Excel",
+      "ETL",
+      "Data Cleaning"
+    ],
+    "preferred_skills": [
+      "NumPy",
+      "Tableau",
+      "Communication"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Associate Business Data Analyst",
+    "company": "Zephyr Software",
+    "domain": "Data Analyst",
+    "level": "Associate",
+    "location": "Remote",
+    "description": "Zephyr Software is hiring a Associate Business Data Analyst (1-3 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Excel, Data Visualization, SQL, Statistics, Python, A/B Testing and MySQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: ETL, Pandas.",
+    "required_skills": [
+      "Excel",
+      "Data Visualization",
+      "SQL",
+      "Statistics",
+      "Python",
+      "A/B Testing",
+      "MySQL"
+    ],
+    "preferred_skills": [
+      "ETL",
+      "Pandas"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Product Analyst",
+    "company": "Cobalt Retail Tech",
+    "domain": "Data Analyst",
+    "level": "Mid",
+    "location": "Bengaluru",
+    "description": "Cobalt Retail Tech is hiring a Product Analyst (2-5 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Data Visualization, Python, SQL, Excel, Power BI and Pandas, collaborate with product and engineering teams, and deliver measurable results. Nice to have: A/B Testing, ETL, NumPy.",
+    "required_skills": [
+      "Data Visualization",
+      "Python",
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "A/B Testing",
+      "ETL",
+      "NumPy"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Senior BI Analyst",
+    "company": "Quanta Systems",
+    "domain": "Data Analyst",
+    "level": "Senior",
+    "location": "Hyderabad",
+    "description": "Quanta Systems is hiring a Senior BI Analyst (5-8 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Statistics, Python, Excel, SQL, ETL and Tableau, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Power BI, MySQL, Pandas.",
+    "required_skills": [
+      "Statistics",
+      "Python",
+      "Excel",
+      "SQL",
+      "ETL",
+      "Tableau"
+    ],
+    "preferred_skills": [
+      "Power BI",
+      "MySQL",
+      "Pandas"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Lead Marketing Analyst",
+    "company": "Aurora Fintech",
+    "domain": "Data Analyst",
+    "level": "Lead",
+    "location": "Pune",
+    "description": "Aurora Fintech is hiring a Lead Marketing Analyst (8+ years experience) to turn raw business data into dashboards, reports and decisions. You will work with Data Visualization, SQL, Statistics, Excel, Python, MySQL and Communication, collaborate with product and engineering teams, and deliver measurable results. Nice to have: ETL, Data Cleaning, Power BI.",
+    "required_skills": [
+      "Data Visualization",
+      "SQL",
+      "Statistics",
+      "Excel",
+      "Python",
+      "MySQL",
+      "Communication"
+    ],
+    "preferred_skills": [
+      "ETL",
+      "Data Cleaning",
+      "Power BI"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Junior Data Analyst",
+    "company": "BlueFern Technologies",
+    "domain": "Data Analyst",
+    "level": "Junior",
+    "location": "Chennai",
+    "description": "BlueFern Technologies is hiring a Junior Data Analyst (0-2 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Excel, Python, Data Visualization, Statistics, SQL, Communication and ETL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Power BI, NumPy, A/B Testing.",
+    "required_skills": [
+      "Excel",
+      "Python",
+      "Data Visualization",
+      "Statistics",
+      "SQL",
+      "Communication",
+      "ETL"
+    ],
+    "preferred_skills": [
+      "Power BI",
+      "NumPy",
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Associate Business Data Analyst",
+    "company": "Pixelcraft Studio",
+    "domain": "Data Analyst",
+    "level": "Associate",
+    "location": "Mumbai",
+    "description": "Pixelcraft Studio is hiring a Associate Business Data Analyst (1-3 years experience) to turn raw business data into dashboards, reports and decisions. You will work with SQL, Python, Statistics, Data Visualization, Excel, Communication and Power BI, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Data Cleaning, NumPy, A/B Testing.",
+    "required_skills": [
+      "SQL",
+      "Python",
+      "Statistics",
+      "Data Visualization",
+      "Excel",
+      "Communication",
+      "Power BI"
+    ],
+    "preferred_skills": [
+      "Data Cleaning",
+      "NumPy",
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Product Analyst",
+    "company": "Orbit Analytics",
+    "domain": "Data Analyst",
+    "level": "Mid",
+    "location": "Delhi NCR",
+    "description": "Orbit Analytics is hiring a Product Analyst (2-5 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Python, Data Visualization, Statistics, SQL, Excel, NumPy and A/B Testing, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Communication, ETL, Pandas.",
+    "required_skills": [
+      "Python",
+      "Data Visualization",
+      "Statistics",
+      "SQL",
+      "Excel",
+      "NumPy",
+      "A/B Testing"
+    ],
+    "preferred_skills": [
+      "Communication",
+      "ETL",
+      "Pandas"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Senior BI Analyst",
+    "company": "Helix Cloud",
+    "domain": "Data Analyst",
+    "level": "Senior",
+    "location": "Remote (India)",
+    "description": "Helix Cloud is hiring a Senior BI Analyst (5-8 years experience) to turn raw business data into dashboards, reports and decisions. You will work with Data Visualization, Statistics, SQL, Excel, A/B Testing and Pandas, collaborate with product and engineering teams, and deliver measurable results. Nice to have: NumPy.",
+    "required_skills": [
+      "Data Visualization",
+      "Statistics",
+      "SQL",
+      "Excel",
+      "A/B Testing",
+      "Pandas"
+    ],
+    "preferred_skills": [
+      "NumPy"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Lead Marketing Analyst",
+    "company": "Nimbus Labs",
+    "domain": "Data Analyst",
+    "level": "Lead",
+    "location": "Remote",
+    "description": "Nimbus Labs is hiring a Lead Marketing Analyst (8+ years experience) to turn raw business data into dashboards, reports and decisions. You will work with Data Visualization, Excel, SQL, Statistics, NumPy and Tableau, collaborate with product and engineering teams, and deliver measurable results. Nice to have: A/B Testing.",
+    "required_skills": [
+      "Data Visualization",
+      "Excel",
+      "SQL",
+      "Statistics",
+      "NumPy",
+      "Tableau"
+    ],
+    "preferred_skills": [
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Junior Data Scientist",
+    "company": "Northwind Digital",
+    "domain": "Data Scientist",
+    "level": "Junior",
+    "location": "Bengaluru",
+    "description": "Northwind Digital is hiring a Junior Data Scientist (0-2 years experience) to build predictive models and experiments that drive product and revenue. You will work with Pandas, Python, scikit-learn, Machine Learning, Statistics, SQL and Deep Learning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Feature Engineering.",
+    "required_skills": [
+      "Pandas",
+      "Python",
+      "scikit-learn",
+      "Machine Learning",
+      "Statistics",
+      "SQL",
+      "Deep Learning"
+    ],
+    "preferred_skills": [
+      "Feature Engineering"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Associate Applied Data Scientist",
+    "company": "Sparrow Commerce",
+    "domain": "Data Scientist",
+    "level": "Associate",
+    "location": "Hyderabad",
+    "description": "Sparrow Commerce is hiring a Associate Applied Data Scientist (1-3 years experience) to build predictive models and experiments that drive product and revenue. You will work with Pandas, Python, Statistics, scikit-learn, Time Series and Jupyter, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Data Visualization.",
+    "required_skills": [
+      "Pandas",
+      "Python",
+      "Statistics",
+      "scikit-learn",
+      "Time Series",
+      "Jupyter"
+    ],
+    "preferred_skills": [
+      "Data Visualization"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Research Data Scientist",
+    "company": "Lumen AI",
+    "domain": "Data Scientist",
+    "level": "Mid",
+    "location": "Pune",
+    "description": "Lumen AI is hiring a Research Data Scientist (2-5 years experience) to build predictive models and experiments that drive product and revenue. You will work with scikit-learn, Pandas, Python, Statistics, Machine Learning, Matplotlib and Time Series, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Jupyter, SQL.",
+    "required_skills": [
+      "scikit-learn",
+      "Pandas",
+      "Python",
+      "Statistics",
+      "Machine Learning",
+      "Matplotlib",
+      "Time Series"
+    ],
+    "preferred_skills": [
+      "Jupyter",
+      "SQL"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Senior Decision Scientist",
+    "company": "Vertex Mobility",
+    "domain": "Data Scientist",
+    "level": "Senior",
+    "location": "Chennai",
+    "description": "Vertex Mobility is hiring a Senior Decision Scientist (5-8 years experience) to build predictive models and experiments that drive product and revenue. You will work with Machine Learning, Python, scikit-learn, Pandas, Jupyter and Deep Learning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: XGBoost, SQL, A/B Testing.",
+    "required_skills": [
+      "Machine Learning",
+      "Python",
+      "scikit-learn",
+      "Pandas",
+      "Jupyter",
+      "Deep Learning"
+    ],
+    "preferred_skills": [
+      "XGBoost",
+      "SQL",
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Lead Junior Data Scientist",
+    "company": "Kite & Co.",
+    "domain": "Data Scientist",
+    "level": "Lead",
+    "location": "Mumbai",
+    "description": "Kite & Co. is hiring a Lead Junior Data Scientist (8+ years experience) to build predictive models and experiments that drive product and revenue. You will work with Python, Machine Learning, scikit-learn, Statistics, Pandas, Jupyter and Deep Learning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: NumPy.",
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "scikit-learn",
+      "Statistics",
+      "Pandas",
+      "Jupyter",
+      "Deep Learning"
+    ],
+    "preferred_skills": [
+      "NumPy"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Junior Data Scientist",
+    "company": "Meridian Health IT",
+    "domain": "Data Scientist",
+    "level": "Junior",
+    "location": "Delhi NCR",
+    "description": "Meridian Health IT is hiring a Junior Data Scientist (0-2 years experience) to build predictive models and experiments that drive product and revenue. You will work with Pandas, Machine Learning, Statistics, Python, scikit-learn, Time Series and A/B Testing, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Deep Learning.",
+    "required_skills": [
+      "Pandas",
+      "Machine Learning",
+      "Statistics",
+      "Python",
+      "scikit-learn",
+      "Time Series",
+      "A/B Testing"
+    ],
+    "preferred_skills": [
+      "Deep Learning"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Associate Applied Data Scientist",
+    "company": "Zephyr Software",
+    "domain": "Data Scientist",
+    "level": "Associate",
+    "location": "Remote (India)",
+    "description": "Zephyr Software is hiring a Associate Applied Data Scientist (1-3 years experience) to build predictive models and experiments that drive product and revenue. You will work with Python, Pandas, Machine Learning, Statistics, Time Series and SQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Feature Engineering, Jupyter.",
+    "required_skills": [
+      "Python",
+      "Pandas",
+      "Machine Learning",
+      "Statistics",
+      "Time Series",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Feature Engineering",
+      "Jupyter"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Research Data Scientist",
+    "company": "Cobalt Retail Tech",
+    "domain": "Data Scientist",
+    "level": "Mid",
+    "location": "Remote",
+    "description": "Cobalt Retail Tech is hiring a Research Data Scientist (2-5 years experience) to build predictive models and experiments that drive product and revenue. You will work with Statistics, Python, Pandas, scikit-learn, Machine Learning, Time Series and Data Visualization, collaborate with product and engineering teams, and deliver measurable results. Nice to have: A/B Testing, Feature Engineering, Jupyter.",
+    "required_skills": [
+      "Statistics",
+      "Python",
+      "Pandas",
+      "scikit-learn",
+      "Machine Learning",
+      "Time Series",
+      "Data Visualization"
+    ],
+    "preferred_skills": [
+      "A/B Testing",
+      "Feature Engineering",
+      "Jupyter"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Senior Decision Scientist",
+    "company": "Quanta Systems",
+    "domain": "Data Scientist",
+    "level": "Senior",
+    "location": "Bengaluru",
+    "description": "Quanta Systems is hiring a Senior Decision Scientist (5-8 years experience) to build predictive models and experiments that drive product and revenue. You will work with Machine Learning, Python, scikit-learn, Pandas, Statistics, Jupyter and SQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Feature Engineering, A/B Testing, Time Series.",
+    "required_skills": [
+      "Machine Learning",
+      "Python",
+      "scikit-learn",
+      "Pandas",
+      "Statistics",
+      "Jupyter",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Feature Engineering",
+      "A/B Testing",
+      "Time Series"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Lead Junior Data Scientist",
+    "company": "Aurora Fintech",
+    "domain": "Data Scientist",
+    "level": "Lead",
+    "location": "Hyderabad",
+    "description": "Aurora Fintech is hiring a Lead Junior Data Scientist (8+ years experience) to build predictive models and experiments that drive product and revenue. You will work with Pandas, scikit-learn, Machine Learning, Python, SQL and Data Visualization, collaborate with product and engineering teams, and deliver measurable results. Nice to have: A/B Testing, XGBoost.",
+    "required_skills": [
+      "Pandas",
+      "scikit-learn",
+      "Machine Learning",
+      "Python",
+      "SQL",
+      "Data Visualization"
+    ],
+    "preferred_skills": [
+      "A/B Testing",
+      "XGBoost"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Junior Data Scientist",
+    "company": "BlueFern Technologies",
+    "domain": "Data Scientist",
+    "level": "Junior",
+    "location": "Pune",
+    "description": "BlueFern Technologies is hiring a Junior Data Scientist (0-2 years experience) to build predictive models and experiments that drive product and revenue. You will work with Statistics, Pandas, Machine Learning, scikit-learn, Python, Deep Learning and NumPy, collaborate with product and engineering teams, and deliver measurable results. Nice to have: XGBoost.",
+    "required_skills": [
+      "Statistics",
+      "Pandas",
+      "Machine Learning",
+      "scikit-learn",
+      "Python",
+      "Deep Learning",
+      "NumPy"
+    ],
+    "preferred_skills": [
+      "XGBoost"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Associate Applied Data Scientist",
+    "company": "Pixelcraft Studio",
+    "domain": "Data Scientist",
+    "level": "Associate",
+    "location": "Chennai",
+    "description": "Pixelcraft Studio is hiring a Associate Applied Data Scientist (1-3 years experience) to build predictive models and experiments that drive product and revenue. You will work with scikit-learn, Python, Statistics, Machine Learning, SQL and Time Series, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Data Visualization.",
+    "required_skills": [
+      "scikit-learn",
+      "Python",
+      "Statistics",
+      "Machine Learning",
+      "SQL",
+      "Time Series"
+    ],
+    "preferred_skills": [
+      "Data Visualization"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Research Data Scientist",
+    "company": "Orbit Analytics",
+    "domain": "Data Scientist",
+    "level": "Mid",
+    "location": "Mumbai",
+    "description": "Orbit Analytics is hiring a Research Data Scientist (2-5 years experience) to build predictive models and experiments that drive product and revenue. You will work with scikit-learn, Python, Pandas, Statistics, Feature Engineering and Deep Learning, collaborate with product and engineering teams, and deliver measurable results. Nice to have: A/B Testing, SQL, NumPy.",
+    "required_skills": [
+      "scikit-learn",
+      "Python",
+      "Pandas",
+      "Statistics",
+      "Feature Engineering",
+      "Deep Learning"
+    ],
+    "preferred_skills": [
+      "A/B Testing",
+      "SQL",
+      "NumPy"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Senior Decision Scientist",
+    "company": "Helix Cloud",
+    "domain": "Data Scientist",
+    "level": "Senior",
+    "location": "Delhi NCR",
+    "description": "Helix Cloud is hiring a Senior Decision Scientist (5-8 years experience) to build predictive models and experiments that drive product and revenue. You will work with scikit-learn, Python, Statistics, Pandas, XGBoost and Jupyter, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Matplotlib, Data Visualization.",
+    "required_skills": [
+      "scikit-learn",
+      "Python",
+      "Statistics",
+      "Pandas",
+      "XGBoost",
+      "Jupyter"
+    ],
+    "preferred_skills": [
+      "Matplotlib",
+      "Data Visualization"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Lead Junior Data Scientist",
+    "company": "Nimbus Labs",
+    "domain": "Data Scientist",
+    "level": "Lead",
+    "location": "Remote (India)",
+    "description": "Nimbus Labs is hiring a Lead Junior Data Scientist (8+ years experience) to build predictive models and experiments that drive product and revenue. You will work with Statistics, Machine Learning, Pandas, scikit-learn, NumPy and Time Series, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Matplotlib.",
+    "required_skills": [
+      "Statistics",
+      "Machine Learning",
+      "Pandas",
+      "scikit-learn",
+      "NumPy",
+      "Time Series"
+    ],
+    "preferred_skills": [
+      "Matplotlib"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Junior Machine Learning Engineer",
+    "company": "Northwind Digital",
+    "domain": "ML Engineer",
+    "level": "Junior",
+    "location": "Remote",
+    "description": "Northwind Digital is hiring a Junior Machine Learning Engineer (0-2 years experience) to train, ship and monitor machine learning models in production. You will work with Python, PyTorch, Deep Learning, Docker, Git and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: scikit-learn.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "Deep Learning",
+      "Docker",
+      "Git",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "scikit-learn"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Associate ML Engineer",
+    "company": "Sparrow Commerce",
+    "domain": "ML Engineer",
+    "level": "Associate",
+    "location": "Bengaluru",
+    "description": "Sparrow Commerce is hiring a Associate ML Engineer (1-3 years experience) to train, ship and monitor machine learning models in production. You will work with Machine Learning, Deep Learning, Python, PyTorch, Docker, MLOps and LLMs, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Git, Kubernetes.",
+    "required_skills": [
+      "Machine Learning",
+      "Deep Learning",
+      "Python",
+      "PyTorch",
+      "Docker",
+      "MLOps",
+      "LLMs"
+    ],
+    "preferred_skills": [
+      "Git",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "NLP Engineer",
+    "company": "Lumen AI",
+    "domain": "ML Engineer",
+    "level": "Mid",
+    "location": "Hyderabad",
+    "description": "Lumen AI is hiring a NLP Engineer (2-5 years experience) to train, ship and monitor machine learning models in production. You will work with Docker, Python, Deep Learning, Machine Learning, PyTorch, Kubernetes and Model Deployment, collaborate with product and engineering teams, and deliver measurable results. Nice to have: FastAPI.",
+    "required_skills": [
+      "Docker",
+      "Python",
+      "Deep Learning",
+      "Machine Learning",
+      "PyTorch",
+      "Kubernetes",
+      "Model Deployment"
+    ],
+    "preferred_skills": [
+      "FastAPI"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Senior Computer Vision Engineer",
+    "company": "Vertex Mobility",
+    "domain": "ML Engineer",
+    "level": "Senior",
+    "location": "Pune",
+    "description": "Vertex Mobility is hiring a Senior Computer Vision Engineer (5-8 years experience) to train, ship and monitor machine learning models in production. You will work with Docker, Machine Learning, PyTorch, Deep Learning, Python, NLP and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Kubernetes, Git, LLMs.",
+    "required_skills": [
+      "Docker",
+      "Machine Learning",
+      "PyTorch",
+      "Deep Learning",
+      "Python",
+      "NLP",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Kubernetes",
+      "Git",
+      "LLMs"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Lead MLOps Engineer",
+    "company": "Kite & Co.",
+    "domain": "ML Engineer",
+    "level": "Lead",
+    "location": "Chennai",
+    "description": "Kite & Co. is hiring a Lead MLOps Engineer (8+ years experience) to train, ship and monitor machine learning models in production. You will work with Python, Docker, Deep Learning, Machine Learning, PyTorch, TensorFlow and NLP, collaborate with product and engineering teams, and deliver measurable results. Nice to have: MLOps.",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Deep Learning",
+      "Machine Learning",
+      "PyTorch",
+      "TensorFlow",
+      "NLP"
+    ],
+    "preferred_skills": [
+      "MLOps"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Junior Machine Learning Engineer",
+    "company": "Meridian Health IT",
+    "domain": "ML Engineer",
+    "level": "Junior",
+    "location": "Mumbai",
+    "description": "Meridian Health IT is hiring a Junior Machine Learning Engineer (0-2 years experience) to train, ship and monitor machine learning models in production. You will work with Deep Learning, Machine Learning, Docker, PyTorch, Python, TensorFlow and Model Deployment, collaborate with product and engineering teams, and deliver measurable results. Nice to have: FastAPI, MLOps, scikit-learn.",
+    "required_skills": [
+      "Deep Learning",
+      "Machine Learning",
+      "Docker",
+      "PyTorch",
+      "Python",
+      "TensorFlow",
+      "Model Deployment"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "MLOps",
+      "scikit-learn"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Associate ML Engineer",
+    "company": "Zephyr Software",
+    "domain": "ML Engineer",
+    "level": "Associate",
+    "location": "Delhi NCR",
+    "description": "Zephyr Software is hiring a Associate ML Engineer (1-3 years experience) to train, ship and monitor machine learning models in production. You will work with Docker, Machine Learning, PyTorch, Python, Deep Learning, NLP and TensorFlow, collaborate with product and engineering teams, and deliver measurable results. Nice to have: scikit-learn, AWS.",
+    "required_skills": [
+      "Docker",
+      "Machine Learning",
+      "PyTorch",
+      "Python",
+      "Deep Learning",
+      "NLP",
+      "TensorFlow"
+    ],
+    "preferred_skills": [
+      "scikit-learn",
+      "AWS"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "NLP Engineer",
+    "company": "Cobalt Retail Tech",
+    "domain": "ML Engineer",
+    "level": "Mid",
+    "location": "Remote (India)",
+    "description": "Cobalt Retail Tech is hiring a NLP Engineer (2-5 years experience) to train, ship and monitor machine learning models in production. You will work with Machine Learning, Python, Docker, Deep Learning, PyTorch, MLOps and scikit-learn, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Computer Vision.",
+    "required_skills": [
+      "Machine Learning",
+      "Python",
+      "Docker",
+      "Deep Learning",
+      "PyTorch",
+      "MLOps",
+      "scikit-learn"
+    ],
+    "preferred_skills": [
+      "Computer Vision"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Senior Computer Vision Engineer",
+    "company": "Quanta Systems",
+    "domain": "ML Engineer",
+    "level": "Senior",
+    "location": "Remote",
+    "description": "Quanta Systems is hiring a Senior Computer Vision Engineer (5-8 years experience) to train, ship and monitor machine learning models in production. You will work with Machine Learning, Deep Learning, Docker, Python, MLOps and Model Deployment, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Computer Vision, TensorFlow.",
+    "required_skills": [
+      "Machine Learning",
+      "Deep Learning",
+      "Docker",
+      "Python",
+      "MLOps",
+      "Model Deployment"
+    ],
+    "preferred_skills": [
+      "Computer Vision",
+      "TensorFlow"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Lead MLOps Engineer",
+    "company": "Aurora Fintech",
+    "domain": "ML Engineer",
+    "level": "Lead",
+    "location": "Bengaluru",
+    "description": "Aurora Fintech is hiring a Lead MLOps Engineer (8+ years experience) to train, ship and monitor machine learning models in production. You will work with Machine Learning, Docker, PyTorch, Deep Learning, Python, AWS and TensorFlow, collaborate with product and engineering teams, and deliver measurable results. Nice to have: scikit-learn.",
+    "required_skills": [
+      "Machine Learning",
+      "Docker",
+      "PyTorch",
+      "Deep Learning",
+      "Python",
+      "AWS",
+      "TensorFlow"
+    ],
+    "preferred_skills": [
+      "scikit-learn"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Junior Machine Learning Engineer",
+    "company": "BlueFern Technologies",
+    "domain": "ML Engineer",
+    "level": "Junior",
+    "location": "Hyderabad",
+    "description": "BlueFern Technologies is hiring a Junior Machine Learning Engineer (0-2 years experience) to train, ship and monitor machine learning models in production. You will work with Deep Learning, Docker, Python, Machine Learning, PyTorch, Git and Computer Vision, collaborate with product and engineering teams, and deliver measurable results. Nice to have: scikit-learn, NLP, TensorFlow.",
+    "required_skills": [
+      "Deep Learning",
+      "Docker",
+      "Python",
+      "Machine Learning",
+      "PyTorch",
+      "Git",
+      "Computer Vision"
+    ],
+    "preferred_skills": [
+      "scikit-learn",
+      "NLP",
+      "TensorFlow"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Associate ML Engineer",
+    "company": "Pixelcraft Studio",
+    "domain": "ML Engineer",
+    "level": "Associate",
+    "location": "Pune",
+    "description": "Pixelcraft Studio is hiring a Associate ML Engineer (1-3 years experience) to train, ship and monitor machine learning models in production. You will work with Deep Learning, Machine Learning, Docker, PyTorch, Model Deployment and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Computer Vision.",
+    "required_skills": [
+      "Deep Learning",
+      "Machine Learning",
+      "Docker",
+      "PyTorch",
+      "Model Deployment",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "Computer Vision"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "NLP Engineer",
+    "company": "Orbit Analytics",
+    "domain": "ML Engineer",
+    "level": "Mid",
+    "location": "Chennai",
+    "description": "Orbit Analytics is hiring a NLP Engineer (2-5 years experience) to train, ship and monitor machine learning models in production. You will work with Deep Learning, PyTorch, Docker, Python, Machine Learning, AWS and Kubernetes, collaborate with product and engineering teams, and deliver measurable results. Nice to have: TensorFlow, Computer Vision, CI/CD.",
+    "required_skills": [
+      "Deep Learning",
+      "PyTorch",
+      "Docker",
+      "Python",
+      "Machine Learning",
+      "AWS",
+      "Kubernetes"
+    ],
+    "preferred_skills": [
+      "TensorFlow",
+      "Computer Vision",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Senior Computer Vision Engineer",
+    "company": "Helix Cloud",
+    "domain": "ML Engineer",
+    "level": "Senior",
+    "location": "Mumbai",
+    "description": "Helix Cloud is hiring a Senior Computer Vision Engineer (5-8 years experience) to train, ship and monitor machine learning models in production. You will work with Docker, Machine Learning, PyTorch, Deep Learning, Python, NLP and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: scikit-learn, Model Deployment, Kubernetes.",
+    "required_skills": [
+      "Docker",
+      "Machine Learning",
+      "PyTorch",
+      "Deep Learning",
+      "Python",
+      "NLP",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "scikit-learn",
+      "Model Deployment",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Lead MLOps Engineer",
+    "company": "Nimbus Labs",
+    "domain": "ML Engineer",
+    "level": "Lead",
+    "location": "Delhi NCR",
+    "description": "Nimbus Labs is hiring a Lead MLOps Engineer (8+ years experience) to train, ship and monitor machine learning models in production. You will work with Deep Learning, PyTorch, Machine Learning, Docker, Python, MLOps and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Computer Vision, CI/CD, scikit-learn.",
+    "required_skills": [
+      "Deep Learning",
+      "PyTorch",
+      "Machine Learning",
+      "Docker",
+      "Python",
+      "MLOps",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Computer Vision",
+      "CI/CD",
+      "scikit-learn"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Junior Frontend Developer",
+    "company": "Northwind Digital",
+    "domain": "Frontend Developer",
+    "level": "Junior",
+    "location": "Remote (India)",
+    "description": "Northwind Digital is hiring a Junior Frontend Developer (0-2 years experience) to build fast, accessible and polished user interfaces. You will work with Git, JavaScript, CSS, HTML, React, REST APIs and Angular, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Jest, Communication.",
+    "required_skills": [
+      "Git",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "React",
+      "REST APIs",
+      "Angular"
+    ],
+    "preferred_skills": [
+      "Jest",
+      "Communication"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Associate React Developer",
+    "company": "Sparrow Commerce",
+    "domain": "Frontend Developer",
+    "level": "Associate",
+    "location": "Remote",
+    "description": "Sparrow Commerce is hiring a Associate React Developer (1-3 years experience) to build fast, accessible and polished user interfaces. You will work with React, CSS, JavaScript, Git, HTML, Tailwind CSS and Next.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Jest, TypeScript, Communication.",
+    "required_skills": [
+      "React",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "HTML",
+      "Tailwind CSS",
+      "Next.js"
+    ],
+    "preferred_skills": [
+      "Jest",
+      "TypeScript",
+      "Communication"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "UI Engineer",
+    "company": "Lumen AI",
+    "domain": "Frontend Developer",
+    "level": "Mid",
+    "location": "Bengaluru",
+    "description": "Lumen AI is hiring a UI Engineer (2-5 years experience) to build fast, accessible and polished user interfaces. You will work with JavaScript, CSS, HTML, Git, React, REST APIs and Vue.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Tailwind CSS.",
+    "required_skills": [
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Git",
+      "React",
+      "REST APIs",
+      "Vue.js"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Senior Web Developer",
+    "company": "Vertex Mobility",
+    "domain": "Frontend Developer",
+    "level": "Senior",
+    "location": "Hyderabad",
+    "description": "Vertex Mobility is hiring a Senior Web Developer (5-8 years experience) to build fast, accessible and polished user interfaces. You will work with React, CSS, JavaScript, Git, HTML, REST APIs and Bootstrap, collaborate with product and engineering teams, and deliver measurable results. Nice to have: TypeScript, Angular.",
+    "required_skills": [
+      "React",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "HTML",
+      "REST APIs",
+      "Bootstrap"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "Angular"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Lead Frontend Engineer",
+    "company": "Kite & Co.",
+    "domain": "Frontend Developer",
+    "level": "Lead",
+    "location": "Pune",
+    "description": "Kite & Co. is hiring a Lead Frontend Engineer (8+ years experience) to build fast, accessible and polished user interfaces. You will work with React, CSS, HTML, Git, Agile and REST APIs, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Tailwind CSS.",
+    "required_skills": [
+      "React",
+      "CSS",
+      "HTML",
+      "Git",
+      "Agile",
+      "REST APIs"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Junior Frontend Developer",
+    "company": "Meridian Health IT",
+    "domain": "Frontend Developer",
+    "level": "Junior",
+    "location": "Chennai",
+    "description": "Meridian Health IT is hiring a Junior Frontend Developer (0-2 years experience) to build fast, accessible and polished user interfaces. You will work with CSS, React, JavaScript, Git, HTML, Agile and Angular, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Vue.js, Tailwind CSS, Jest.",
+    "required_skills": [
+      "CSS",
+      "React",
+      "JavaScript",
+      "Git",
+      "HTML",
+      "Agile",
+      "Angular"
+    ],
+    "preferred_skills": [
+      "Vue.js",
+      "Tailwind CSS",
+      "Jest"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Associate React Developer",
+    "company": "Zephyr Software",
+    "domain": "Frontend Developer",
+    "level": "Associate",
+    "location": "Mumbai",
+    "description": "Zephyr Software is hiring a Associate React Developer (1-3 years experience) to build fast, accessible and polished user interfaces. You will work with React, JavaScript, HTML, CSS, Git, REST APIs and Next.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Vue.js, TypeScript, Jest.",
+    "required_skills": [
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git",
+      "REST APIs",
+      "Next.js"
+    ],
+    "preferred_skills": [
+      "Vue.js",
+      "TypeScript",
+      "Jest"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "UI Engineer",
+    "company": "Cobalt Retail Tech",
+    "domain": "Frontend Developer",
+    "level": "Mid",
+    "location": "Delhi NCR",
+    "description": "Cobalt Retail Tech is hiring a UI Engineer (2-5 years experience) to build fast, accessible and polished user interfaces. You will work with CSS, JavaScript, Git, React, HTML, Bootstrap and REST APIs, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Angular.",
+    "required_skills": [
+      "CSS",
+      "JavaScript",
+      "Git",
+      "React",
+      "HTML",
+      "Bootstrap",
+      "REST APIs"
+    ],
+    "preferred_skills": [
+      "Angular"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "Senior Web Developer",
+    "company": "Quanta Systems",
+    "domain": "Frontend Developer",
+    "level": "Senior",
+    "location": "Remote (India)",
+    "description": "Quanta Systems is hiring a Senior Web Developer (5-8 years experience) to build fast, accessible and polished user interfaces. You will work with CSS, Git, HTML, React, JavaScript, Agile and Vue.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Angular, TypeScript.",
+    "required_skills": [
+      "CSS",
+      "Git",
+      "HTML",
+      "React",
+      "JavaScript",
+      "Agile",
+      "Vue.js"
+    ],
+    "preferred_skills": [
+      "Angular",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Lead Frontend Engineer",
+    "company": "Aurora Fintech",
+    "domain": "Frontend Developer",
+    "level": "Lead",
+    "location": "Remote",
+    "description": "Aurora Fintech is hiring a Lead Frontend Engineer (8+ years experience) to build fast, accessible and polished user interfaces. You will work with React, Git, JavaScript, HTML, Angular and Vue.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: TypeScript, Bootstrap, Communication.",
+    "required_skills": [
+      "React",
+      "Git",
+      "JavaScript",
+      "HTML",
+      "Angular",
+      "Vue.js"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "Bootstrap",
+      "Communication"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Junior Frontend Developer",
+    "company": "BlueFern Technologies",
+    "domain": "Frontend Developer",
+    "level": "Junior",
+    "location": "Bengaluru",
+    "description": "BlueFern Technologies is hiring a Junior Frontend Developer (0-2 years experience) to build fast, accessible and polished user interfaces. You will work with React, CSS, Git, HTML, JavaScript, Vue.js and TypeScript, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Angular, Bootstrap.",
+    "required_skills": [
+      "React",
+      "CSS",
+      "Git",
+      "HTML",
+      "JavaScript",
+      "Vue.js",
+      "TypeScript"
+    ],
+    "preferred_skills": [
+      "Angular",
+      "Bootstrap"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Associate React Developer",
+    "company": "Pixelcraft Studio",
+    "domain": "Frontend Developer",
+    "level": "Associate",
+    "location": "Hyderabad",
+    "description": "Pixelcraft Studio is hiring a Associate React Developer (1-3 years experience) to build fast, accessible and polished user interfaces. You will work with React, CSS, Git, HTML, JavaScript, Communication and TypeScript, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Tailwind CSS, Jest.",
+    "required_skills": [
+      "React",
+      "CSS",
+      "Git",
+      "HTML",
+      "JavaScript",
+      "Communication",
+      "TypeScript"
+    ],
+    "preferred_skills": [
+      "Tailwind CSS",
+      "Jest"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "UI Engineer",
+    "company": "Orbit Analytics",
+    "domain": "Frontend Developer",
+    "level": "Mid",
+    "location": "Pune",
+    "description": "Orbit Analytics is hiring a UI Engineer (2-5 years experience) to build fast, accessible and polished user interfaces. You will work with CSS, React, HTML, JavaScript, Git, Jest and REST APIs, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Vue.js, Bootstrap.",
+    "required_skills": [
+      "CSS",
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git",
+      "Jest",
+      "REST APIs"
+    ],
+    "preferred_skills": [
+      "Vue.js",
+      "Bootstrap"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Senior Web Developer",
+    "company": "Helix Cloud",
+    "domain": "Frontend Developer",
+    "level": "Senior",
+    "location": "Chennai",
+    "description": "Helix Cloud is hiring a Senior Web Developer (5-8 years experience) to build fast, accessible and polished user interfaces. You will work with React, JavaScript, CSS, Git, HTML, TypeScript and Agile, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Communication, Bootstrap.",
+    "required_skills": [
+      "React",
+      "JavaScript",
+      "CSS",
+      "Git",
+      "HTML",
+      "TypeScript",
+      "Agile"
+    ],
+    "preferred_skills": [
+      "Communication",
+      "Bootstrap"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Lead Frontend Engineer",
+    "company": "Nimbus Labs",
+    "domain": "Frontend Developer",
+    "level": "Lead",
+    "location": "Mumbai",
+    "description": "Nimbus Labs is hiring a Lead Frontend Engineer (8+ years experience) to build fast, accessible and polished user interfaces. You will work with HTML, Git, React, JavaScript, TypeScript and Bootstrap, collaborate with product and engineering teams, and deliver measurable results. Nice to have: REST APIs.",
+    "required_skills": [
+      "HTML",
+      "Git",
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "Bootstrap"
+    ],
+    "preferred_skills": [
+      "REST APIs"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "Junior Backend Developer",
+    "company": "Northwind Digital",
+    "domain": "Backend Developer",
+    "level": "Junior",
+    "location": "Delhi NCR",
+    "description": "Northwind Digital is hiring a Junior Backend Developer (0-2 years experience) to design reliable APIs, services and data layers. You will work with Data Structures, REST APIs, Git, Docker, AWS and Flask, collaborate with product and engineering teams, and deliver measurable results. Nice to have: FastAPI, Node.js.",
+    "required_skills": [
+      "Data Structures",
+      "REST APIs",
+      "Git",
+      "Docker",
+      "AWS",
+      "Flask"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Associate Python Backend Engineer",
+    "company": "Sparrow Commerce",
+    "domain": "Backend Developer",
+    "level": "Associate",
+    "location": "Remote (India)",
+    "description": "Sparrow Commerce is hiring a Associate Python Backend Engineer (1-3 years experience) to design reliable APIs, services and data layers. You will work with Docker, REST APIs, Data Structures, SQL, Git, Python and Flask, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Redis, Microservices, Spring Boot.",
+    "required_skills": [
+      "Docker",
+      "REST APIs",
+      "Data Structures",
+      "SQL",
+      "Git",
+      "Python",
+      "Flask"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Microservices",
+      "Spring Boot"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "Java Backend Developer",
+    "company": "Lumen AI",
+    "domain": "Backend Developer",
+    "level": "Mid",
+    "location": "Remote",
+    "description": "Lumen AI is hiring a Java Backend Developer (2-5 years experience) to design reliable APIs, services and data layers. You will work with SQL, REST APIs, Git, Data Structures, Docker, Unit Testing and Flask, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Microservices, Redis, Java.",
+    "required_skills": [
+      "SQL",
+      "REST APIs",
+      "Git",
+      "Data Structures",
+      "Docker",
+      "Unit Testing",
+      "Flask"
+    ],
+    "preferred_skills": [
+      "Microservices",
+      "Redis",
+      "Java"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "Senior API Engineer",
+    "company": "Vertex Mobility",
+    "domain": "Backend Developer",
+    "level": "Senior",
+    "location": "Bengaluru",
+    "description": "Vertex Mobility is hiring a Senior API Engineer (5-8 years experience) to design reliable APIs, services and data layers. You will work with REST APIs, Git, Data Structures, SQL, Docker, MongoDB and Microservices, collaborate with product and engineering teams, and deliver measurable results. Nice to have: FastAPI.",
+    "required_skills": [
+      "REST APIs",
+      "Git",
+      "Data Structures",
+      "SQL",
+      "Docker",
+      "MongoDB",
+      "Microservices"
+    ],
+    "preferred_skills": [
+      "FastAPI"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "Lead Node.js Developer",
+    "company": "Kite & Co.",
+    "domain": "Backend Developer",
+    "level": "Lead",
+    "location": "Hyderabad",
+    "description": "Kite & Co. is hiring a Lead Node.js Developer (8+ years experience) to design reliable APIs, services and data layers. You will work with Data Structures, Docker, REST APIs, SQL, Microservices and PostgreSQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: AWS, Node.js.",
+    "required_skills": [
+      "Data Structures",
+      "Docker",
+      "REST APIs",
+      "SQL",
+      "Microservices",
+      "PostgreSQL"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Junior Backend Developer",
+    "company": "Meridian Health IT",
+    "domain": "Backend Developer",
+    "level": "Junior",
+    "location": "Pune",
+    "description": "Meridian Health IT is hiring a Junior Backend Developer (0-2 years experience) to design reliable APIs, services and data layers. You will work with SQL, Git, Data Structures, Docker, REST APIs, CI/CD and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Redis, Flask.",
+    "required_skills": [
+      "SQL",
+      "Git",
+      "Data Structures",
+      "Docker",
+      "REST APIs",
+      "CI/CD",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Flask"
+    ]
+  },
+  {
+    "id": 67,
+    "title": "Associate Python Backend Engineer",
+    "company": "Zephyr Software",
+    "domain": "Backend Developer",
+    "level": "Associate",
+    "location": "Chennai",
+    "description": "Zephyr Software is hiring a Associate Python Backend Engineer (1-3 years experience) to design reliable APIs, services and data layers. You will work with SQL, REST APIs, Docker, Git, Data Structures, Redis and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Microservices, Spring Boot.",
+    "required_skills": [
+      "SQL",
+      "REST APIs",
+      "Docker",
+      "Git",
+      "Data Structures",
+      "Redis",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "Microservices",
+      "Spring Boot"
+    ]
+  },
+  {
+    "id": 68,
+    "title": "Java Backend Developer",
+    "company": "Cobalt Retail Tech",
+    "domain": "Backend Developer",
+    "level": "Mid",
+    "location": "Mumbai",
+    "description": "Cobalt Retail Tech is hiring a Java Backend Developer (2-5 years experience) to design reliable APIs, services and data layers. You will work with REST APIs, Data Structures, SQL, Docker, Git, FastAPI and Unit Testing, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Flask.",
+    "required_skills": [
+      "REST APIs",
+      "Data Structures",
+      "SQL",
+      "Docker",
+      "Git",
+      "FastAPI",
+      "Unit Testing"
+    ],
+    "preferred_skills": [
+      "Flask"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "Senior API Engineer",
+    "company": "Quanta Systems",
+    "domain": "Backend Developer",
+    "level": "Senior",
+    "location": "Delhi NCR",
+    "description": "Quanta Systems is hiring a Senior API Engineer (5-8 years experience) to design reliable APIs, services and data layers. You will work with Git, Docker, Data Structures, REST APIs, SQL, Django and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Spring Boot.",
+    "required_skills": [
+      "Git",
+      "Docker",
+      "Data Structures",
+      "REST APIs",
+      "SQL",
+      "Django",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Spring Boot"
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Lead Node.js Developer",
+    "company": "Aurora Fintech",
+    "domain": "Backend Developer",
+    "level": "Lead",
+    "location": "Remote (India)",
+    "description": "Aurora Fintech is hiring a Lead Node.js Developer (8+ years experience) to design reliable APIs, services and data layers. You will work with Docker, SQL, Git, Data Structures, REST APIs, Unit Testing and Python, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Java, Flask.",
+    "required_skills": [
+      "Docker",
+      "SQL",
+      "Git",
+      "Data Structures",
+      "REST APIs",
+      "Unit Testing",
+      "Python"
+    ],
+    "preferred_skills": [
+      "Java",
+      "Flask"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "Junior Backend Developer",
+    "company": "BlueFern Technologies",
+    "domain": "Backend Developer",
+    "level": "Junior",
+    "location": "Remote",
+    "description": "BlueFern Technologies is hiring a Junior Backend Developer (0-2 years experience) to design reliable APIs, services and data layers. You will work with Data Structures, SQL, Docker, Git, MongoDB and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: FastAPI, Spring Boot.",
+    "required_skills": [
+      "Data Structures",
+      "SQL",
+      "Docker",
+      "Git",
+      "MongoDB",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "FastAPI",
+      "Spring Boot"
+    ]
+  },
+  {
+    "id": 72,
+    "title": "Associate Python Backend Engineer",
+    "company": "Pixelcraft Studio",
+    "domain": "Backend Developer",
+    "level": "Associate",
+    "location": "Bengaluru",
+    "description": "Pixelcraft Studio is hiring a Associate Python Backend Engineer (1-3 years experience) to design reliable APIs, services and data layers. You will work with Docker, Git, SQL, Data Structures, REST APIs, Flask and Django, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Java, Unit Testing.",
+    "required_skills": [
+      "Docker",
+      "Git",
+      "SQL",
+      "Data Structures",
+      "REST APIs",
+      "Flask",
+      "Django"
+    ],
+    "preferred_skills": [
+      "Java",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 73,
+    "title": "Java Backend Developer",
+    "company": "Orbit Analytics",
+    "domain": "Backend Developer",
+    "level": "Mid",
+    "location": "Hyderabad",
+    "description": "Orbit Analytics is hiring a Java Backend Developer (2-5 years experience) to design reliable APIs, services and data layers. You will work with REST APIs, SQL, Docker, Git, Data Structures, AWS and Redis, collaborate with product and engineering teams, and deliver measurable results. Nice to have: MongoDB, Unit Testing.",
+    "required_skills": [
+      "REST APIs",
+      "SQL",
+      "Docker",
+      "Git",
+      "Data Structures",
+      "AWS",
+      "Redis"
+    ],
+    "preferred_skills": [
+      "MongoDB",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "Senior API Engineer",
+    "company": "Helix Cloud",
+    "domain": "Backend Developer",
+    "level": "Senior",
+    "location": "Pune",
+    "description": "Helix Cloud is hiring a Senior API Engineer (5-8 years experience) to design reliable APIs, services and data layers. You will work with REST APIs, SQL, Data Structures, Docker, Git, Flask and Python, collaborate with product and engineering teams, and deliver measurable results. Nice to have: AWS.",
+    "required_skills": [
+      "REST APIs",
+      "SQL",
+      "Data Structures",
+      "Docker",
+      "Git",
+      "Flask",
+      "Python"
+    ],
+    "preferred_skills": [
+      "AWS"
+    ]
+  },
+  {
+    "id": 75,
+    "title": "Lead Node.js Developer",
+    "company": "Nimbus Labs",
+    "domain": "Backend Developer",
+    "level": "Lead",
+    "location": "Chennai",
+    "description": "Nimbus Labs is hiring a Lead Node.js Developer (8+ years experience) to design reliable APIs, services and data layers. You will work with SQL, Git, REST APIs, Data Structures, Docker, Node.js and Microservices, collaborate with product and engineering teams, and deliver measurable results. Nice to have: PostgreSQL, Java, Python.",
+    "required_skills": [
+      "SQL",
+      "Git",
+      "REST APIs",
+      "Data Structures",
+      "Docker",
+      "Node.js",
+      "Microservices"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "Java",
+      "Python"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Junior Full Stack Developer",
+    "company": "Northwind Digital",
+    "domain": "Full Stack Developer",
+    "level": "Junior",
+    "location": "Mumbai",
+    "description": "Northwind Digital is hiring a Junior Full Stack Developer (0-2 years experience) to own features end to end, from database to browser. You will work with Node.js, SQL, React, Git, JavaScript, HTML and Express.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: PostgreSQL.",
+    "required_skills": [
+      "Node.js",
+      "SQL",
+      "React",
+      "Git",
+      "JavaScript",
+      "HTML",
+      "Express.js"
+    ],
+    "preferred_skills": [
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Associate Full Stack Engineer",
+    "company": "Sparrow Commerce",
+    "domain": "Full Stack Developer",
+    "level": "Associate",
+    "location": "Delhi NCR",
+    "description": "Sparrow Commerce is hiring a Associate Full Stack Engineer (1-3 years experience) to own features end to end, from database to browser. You will work with JavaScript, SQL, React, Git, Python and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: HTML, TypeScript, Next.js.",
+    "required_skills": [
+      "JavaScript",
+      "SQL",
+      "React",
+      "Git",
+      "Python",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "HTML",
+      "TypeScript",
+      "Next.js"
+    ]
+  },
+  {
+    "id": 78,
+    "title": "MERN Stack Developer",
+    "company": "Lumen AI",
+    "domain": "Full Stack Developer",
+    "level": "Mid",
+    "location": "Remote (India)",
+    "description": "Lumen AI is hiring a MERN Stack Developer (2-5 years experience) to own features end to end, from database to browser. You will work with Node.js, JavaScript, SQL, Git, React, Next.js and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: MongoDB, AWS, Docker.",
+    "required_skills": [
+      "Node.js",
+      "JavaScript",
+      "SQL",
+      "Git",
+      "React",
+      "Next.js",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "MongoDB",
+      "AWS",
+      "Docker"
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Senior Software Developer (Full Stack)",
+    "company": "Vertex Mobility",
+    "domain": "Full Stack Developer",
+    "level": "Senior",
+    "location": "Remote",
+    "description": "Vertex Mobility is hiring a Senior Software Developer (Full Stack) (5-8 years experience) to own features end to end, from database to browser. You will work with SQL, Node.js, Git, React, JavaScript, Next.js and HTML, collaborate with product and engineering teams, and deliver measurable results. Nice to have: CI/CD, CSS, MongoDB.",
+    "required_skills": [
+      "SQL",
+      "Node.js",
+      "Git",
+      "React",
+      "JavaScript",
+      "Next.js",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "CI/CD",
+      "CSS",
+      "MongoDB"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "Lead Web Application Engineer",
+    "company": "Kite & Co.",
+    "domain": "Full Stack Developer",
+    "level": "Lead",
+    "location": "Bengaluru",
+    "description": "Kite & Co. is hiring a Lead Web Application Engineer (8+ years experience) to own features end to end, from database to browser. You will work with React, Node.js, SQL, JavaScript, Git, TypeScript and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: CSS.",
+    "required_skills": [
+      "React",
+      "Node.js",
+      "SQL",
+      "JavaScript",
+      "Git",
+      "TypeScript",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "CSS"
+    ]
+  },
+  {
+    "id": 81,
+    "title": "Junior Full Stack Developer",
+    "company": "Meridian Health IT",
+    "domain": "Full Stack Developer",
+    "level": "Junior",
+    "location": "Hyderabad",
+    "description": "Meridian Health IT is hiring a Junior Full Stack Developer (0-2 years experience) to own features end to end, from database to browser. You will work with JavaScript, SQL, React, Node.js, HTML and MongoDB, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Express.js, Python.",
+    "required_skills": [
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "HTML",
+      "MongoDB"
+    ],
+    "preferred_skills": [
+      "Express.js",
+      "Python"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "Associate Full Stack Engineer",
+    "company": "Zephyr Software",
+    "domain": "Full Stack Developer",
+    "level": "Associate",
+    "location": "Pune",
+    "description": "Zephyr Software is hiring a Associate Full Stack Engineer (1-3 years experience) to own features end to end, from database to browser. You will work with SQL, JavaScript, Node.js, Git, React, Next.js and Python, collaborate with product and engineering teams, and deliver measurable results. Nice to have: MongoDB, Docker, CSS.",
+    "required_skills": [
+      "SQL",
+      "JavaScript",
+      "Node.js",
+      "Git",
+      "React",
+      "Next.js",
+      "Python"
+    ],
+    "preferred_skills": [
+      "MongoDB",
+      "Docker",
+      "CSS"
+    ]
+  },
+  {
+    "id": 83,
+    "title": "MERN Stack Developer",
+    "company": "Cobalt Retail Tech",
+    "domain": "Full Stack Developer",
+    "level": "Mid",
+    "location": "Chennai",
+    "description": "Cobalt Retail Tech is hiring a MERN Stack Developer (2-5 years experience) to own features end to end, from database to browser. You will work with React, Git, SQL, JavaScript, Node.js, TypeScript and Express.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Next.js.",
+    "required_skills": [
+      "React",
+      "Git",
+      "SQL",
+      "JavaScript",
+      "Node.js",
+      "TypeScript",
+      "Express.js"
+    ],
+    "preferred_skills": [
+      "Next.js"
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Senior Software Developer (Full Stack)",
+    "company": "Quanta Systems",
+    "domain": "Full Stack Developer",
+    "level": "Senior",
+    "location": "Mumbai",
+    "description": "Quanta Systems is hiring a Senior Software Developer (Full Stack) (5-8 years experience) to own features end to end, from database to browser. You will work with Git, Node.js, React, JavaScript, SQL, Express.js and Django, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Docker, CI/CD, AWS.",
+    "required_skills": [
+      "Git",
+      "Node.js",
+      "React",
+      "JavaScript",
+      "SQL",
+      "Express.js",
+      "Django"
+    ],
+    "preferred_skills": [
+      "Docker",
+      "CI/CD",
+      "AWS"
+    ]
+  },
+  {
+    "id": 85,
+    "title": "Lead Web Application Engineer",
+    "company": "Aurora Fintech",
+    "domain": "Full Stack Developer",
+    "level": "Lead",
+    "location": "Delhi NCR",
+    "description": "Aurora Fintech is hiring a Lead Web Application Engineer (8+ years experience) to own features end to end, from database to browser. You will work with SQL, Git, JavaScript, Node.js, React, REST APIs and Next.js, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Express.js, HTML, CSS.",
+    "required_skills": [
+      "SQL",
+      "Git",
+      "JavaScript",
+      "Node.js",
+      "React",
+      "REST APIs",
+      "Next.js"
+    ],
+    "preferred_skills": [
+      "Express.js",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "Junior Full Stack Developer",
+    "company": "BlueFern Technologies",
+    "domain": "Full Stack Developer",
+    "level": "Junior",
+    "location": "Remote (India)",
+    "description": "BlueFern Technologies is hiring a Junior Full Stack Developer (0-2 years experience) to own features end to end, from database to browser. You will work with Git, JavaScript, Node.js, React, HTML and TypeScript, collaborate with product and engineering teams, and deliver measurable results. Nice to have: PostgreSQL, AWS, Python.",
+    "required_skills": [
+      "Git",
+      "JavaScript",
+      "Node.js",
+      "React",
+      "HTML",
+      "TypeScript"
+    ],
+    "preferred_skills": [
+      "PostgreSQL",
+      "AWS",
+      "Python"
+    ]
+  },
+  {
+    "id": 87,
+    "title": "Associate Full Stack Engineer",
+    "company": "Pixelcraft Studio",
+    "domain": "Full Stack Developer",
+    "level": "Associate",
+    "location": "Remote",
+    "description": "Pixelcraft Studio is hiring a Associate Full Stack Engineer (1-3 years experience) to own features end to end, from database to browser. You will work with React, SQL, Node.js, Git, JavaScript, REST APIs and Docker, collaborate with product and engineering teams, and deliver measurable results. Nice to have: CI/CD, Python.",
+    "required_skills": [
+      "React",
+      "SQL",
+      "Node.js",
+      "Git",
+      "JavaScript",
+      "REST APIs",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "CI/CD",
+      "Python"
+    ]
+  },
+  {
+    "id": 88,
+    "title": "MERN Stack Developer",
+    "company": "Orbit Analytics",
+    "domain": "Full Stack Developer",
+    "level": "Mid",
+    "location": "Bengaluru",
+    "description": "Orbit Analytics is hiring a MERN Stack Developer (2-5 years experience) to own features end to end, from database to browser. You will work with JavaScript, React, SQL, Node.js, Git, Python and Docker, collaborate with product and engineering teams, and deliver measurable results. Nice to have: AWS, HTML.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "SQL",
+      "Node.js",
+      "Git",
+      "Python",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "AWS",
+      "HTML"
+    ]
+  },
+  {
+    "id": 89,
+    "title": "Senior Software Developer (Full Stack)",
+    "company": "Helix Cloud",
+    "domain": "Full Stack Developer",
+    "level": "Senior",
+    "location": "Hyderabad",
+    "description": "Helix Cloud is hiring a Senior Software Developer (Full Stack) (5-8 years experience) to own features end to end, from database to browser. You will work with JavaScript, Node.js, React, SQL, Git, AWS and HTML, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Python, CI/CD.",
+    "required_skills": [
+      "JavaScript",
+      "Node.js",
+      "React",
+      "SQL",
+      "Git",
+      "AWS",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "Python",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": 90,
+    "title": "Lead Web Application Engineer",
+    "company": "Nimbus Labs",
+    "domain": "Full Stack Developer",
+    "level": "Lead",
+    "location": "Pune",
+    "description": "Nimbus Labs is hiring a Lead Web Application Engineer (8+ years experience) to own features end to end, from database to browser. You will work with SQL, JavaScript, Git, React, Node.js, PostgreSQL and HTML, collaborate with product and engineering teams, and deliver measurable results. Nice to have: MongoDB, Express.js, AWS.",
+    "required_skills": [
+      "SQL",
+      "JavaScript",
+      "Git",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "HTML"
+    ],
+    "preferred_skills": [
+      "MongoDB",
+      "Express.js",
+      "AWS"
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Junior Software Engineer",
+    "company": "Northwind Digital",
+    "domain": "Software Engineer",
+    "level": "Junior",
+    "location": "Chennai",
+    "description": "Northwind Digital is hiring a Junior Software Engineer (0-2 years experience) to design, code, test and maintain scalable software systems. You will work with OOP, Git, Problem Solving, Algorithms, Java and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Docker.",
+    "required_skills": [
+      "OOP",
+      "Git",
+      "Problem Solving",
+      "Algorithms",
+      "Java",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "id": 92,
+    "title": "Associate Software Development Engineer",
+    "company": "Sparrow Commerce",
+    "domain": "Software Engineer",
+    "level": "Associate",
+    "location": "Mumbai",
+    "description": "Sparrow Commerce is hiring a Associate Software Development Engineer (1-3 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, OOP, Git, Data Structures, Unit Testing and Python, collaborate with product and engineering teams, and deliver measurable results. Nice to have: System Design, CI/CD, Agile.",
+    "required_skills": [
+      "Algorithms",
+      "OOP",
+      "Git",
+      "Data Structures",
+      "Unit Testing",
+      "Python"
+    ],
+    "preferred_skills": [
+      "System Design",
+      "CI/CD",
+      "Agile"
+    ]
+  },
+  {
+    "id": 93,
+    "title": "Associate Software Engineer",
+    "company": "Lumen AI",
+    "domain": "Software Engineer",
+    "level": "Mid",
+    "location": "Delhi NCR",
+    "description": "Lumen AI is hiring a Associate Software Engineer (2-5 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, Git, OOP, Problem Solving, CI/CD and SQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Unit Testing, Agile, Docker.",
+    "required_skills": [
+      "Algorithms",
+      "Git",
+      "OOP",
+      "Problem Solving",
+      "CI/CD",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Unit Testing",
+      "Agile",
+      "Docker"
+    ]
+  },
+  {
+    "id": 94,
+    "title": "Senior Platform Engineer",
+    "company": "Vertex Mobility",
+    "domain": "Software Engineer",
+    "level": "Senior",
+    "location": "Remote (India)",
+    "description": "Vertex Mobility is hiring a Senior Platform Engineer (5-8 years experience) to design, code, test and maintain scalable software systems. You will work with Git, Algorithms, Problem Solving, Data Structures, Microservices and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: C++, Python, SQL.",
+    "required_skills": [
+      "Git",
+      "Algorithms",
+      "Problem Solving",
+      "Data Structures",
+      "Microservices",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "C++",
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": 95,
+    "title": "Lead Application Developer",
+    "company": "Kite & Co.",
+    "domain": "Software Engineer",
+    "level": "Lead",
+    "location": "Remote",
+    "description": "Kite & Co. is hiring a Lead Application Developer (8+ years experience) to design, code, test and maintain scalable software systems. You will work with OOP, Problem Solving, Data Structures, Algorithms, Git, Docker and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Agile, C++, CI/CD.",
+    "required_skills": [
+      "OOP",
+      "Problem Solving",
+      "Data Structures",
+      "Algorithms",
+      "Git",
+      "Docker",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Agile",
+      "C++",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": 96,
+    "title": "Junior Software Engineer",
+    "company": "Meridian Health IT",
+    "domain": "Software Engineer",
+    "level": "Junior",
+    "location": "Bengaluru",
+    "description": "Meridian Health IT is hiring a Junior Software Engineer (0-2 years experience) to design, code, test and maintain scalable software systems. You will work with Git, OOP, Algorithms, Problem Solving, Data Structures, System Design and CI/CD, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Communication, Docker.",
+    "required_skills": [
+      "Git",
+      "OOP",
+      "Algorithms",
+      "Problem Solving",
+      "Data Structures",
+      "System Design",
+      "CI/CD"
+    ],
+    "preferred_skills": [
+      "Communication",
+      "Docker"
+    ]
+  },
+  {
+    "id": 97,
+    "title": "Associate Software Development Engineer",
+    "company": "Zephyr Software",
+    "domain": "Software Engineer",
+    "level": "Associate",
+    "location": "Hyderabad",
+    "description": "Zephyr Software is hiring a Associate Software Development Engineer (1-3 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, Git, Data Structures, Problem Solving, OOP, Communication and Unit Testing, collaborate with product and engineering teams, and deliver measurable results. Nice to have: CI/CD, C++, Agile.",
+    "required_skills": [
+      "Algorithms",
+      "Git",
+      "Data Structures",
+      "Problem Solving",
+      "OOP",
+      "Communication",
+      "Unit Testing"
+    ],
+    "preferred_skills": [
+      "CI/CD",
+      "C++",
+      "Agile"
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Associate Software Engineer",
+    "company": "Cobalt Retail Tech",
+    "domain": "Software Engineer",
+    "level": "Mid",
+    "location": "Pune",
+    "description": "Cobalt Retail Tech is hiring a Associate Software Engineer (2-5 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, OOP, Data Structures, Problem Solving, Microservices and Agile, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Java.",
+    "required_skills": [
+      "Algorithms",
+      "OOP",
+      "Data Structures",
+      "Problem Solving",
+      "Microservices",
+      "Agile"
+    ],
+    "preferred_skills": [
+      "Java"
+    ]
+  },
+  {
+    "id": 99,
+    "title": "Senior Platform Engineer",
+    "company": "Quanta Systems",
+    "domain": "Software Engineer",
+    "level": "Senior",
+    "location": "Chennai",
+    "description": "Quanta Systems is hiring a Senior Platform Engineer (5-8 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, Git, OOP, Data Structures, Problem Solving, Communication and SQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Linux, Docker.",
+    "required_skills": [
+      "Algorithms",
+      "Git",
+      "OOP",
+      "Data Structures",
+      "Problem Solving",
+      "Communication",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Linux",
+      "Docker"
+    ]
+  },
+  {
+    "id": 100,
+    "title": "Lead Application Developer",
+    "company": "Aurora Fintech",
+    "domain": "Software Engineer",
+    "level": "Lead",
+    "location": "Mumbai",
+    "description": "Aurora Fintech is hiring a Lead Application Developer (8+ years experience) to design, code, test and maintain scalable software systems. You will work with Git, Data Structures, Algorithms, OOP, Problem Solving, CI/CD and Agile, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Microservices, Java, Python.",
+    "required_skills": [
+      "Git",
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "Problem Solving",
+      "CI/CD",
+      "Agile"
+    ],
+    "preferred_skills": [
+      "Microservices",
+      "Java",
+      "Python"
+    ]
+  },
+  {
+    "id": 101,
+    "title": "Junior Software Engineer",
+    "company": "BlueFern Technologies",
+    "domain": "Software Engineer",
+    "level": "Junior",
+    "location": "Delhi NCR",
+    "description": "BlueFern Technologies is hiring a Junior Software Engineer (0-2 years experience) to design, code, test and maintain scalable software systems. You will work with OOP, Algorithms, Problem Solving, Data Structures, Python and AWS, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Communication, Agile.",
+    "required_skills": [
+      "OOP",
+      "Algorithms",
+      "Problem Solving",
+      "Data Structures",
+      "Python",
+      "AWS"
+    ],
+    "preferred_skills": [
+      "Communication",
+      "Agile"
+    ]
+  },
+  {
+    "id": 102,
+    "title": "Associate Software Development Engineer",
+    "company": "Pixelcraft Studio",
+    "domain": "Software Engineer",
+    "level": "Associate",
+    "location": "Remote (India)",
+    "description": "Pixelcraft Studio is hiring a Associate Software Development Engineer (1-3 years experience) to design, code, test and maintain scalable software systems. You will work with OOP, Data Structures, Git, Algorithms, SQL and Linux, collaborate with product and engineering teams, and deliver measurable results. Nice to have: CI/CD.",
+    "required_skills": [
+      "OOP",
+      "Data Structures",
+      "Git",
+      "Algorithms",
+      "SQL",
+      "Linux"
+    ],
+    "preferred_skills": [
+      "CI/CD"
+    ]
+  },
+  {
+    "id": 103,
+    "title": "Associate Software Engineer",
+    "company": "Orbit Analytics",
+    "domain": "Software Engineer",
+    "level": "Mid",
+    "location": "Remote",
+    "description": "Orbit Analytics is hiring a Associate Software Engineer (2-5 years experience) to design, code, test and maintain scalable software systems. You will work with Algorithms, Problem Solving, OOP, Git, Data Structures, C++ and Python, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Docker.",
+    "required_skills": [
+      "Algorithms",
+      "Problem Solving",
+      "OOP",
+      "Git",
+      "Data Structures",
+      "C++",
+      "Python"
+    ],
+    "preferred_skills": [
+      "Docker"
+    ]
+  },
+  {
+    "id": 104,
+    "title": "Senior Platform Engineer",
+    "company": "Helix Cloud",
+    "domain": "Software Engineer",
+    "level": "Senior",
+    "location": "Bengaluru",
+    "description": "Helix Cloud is hiring a Senior Platform Engineer (5-8 years experience) to design, code, test and maintain scalable software systems. You will work with Problem Solving, Algorithms, Git, Data Structures, OOP, AWS and SQL, collaborate with product and engineering teams, and deliver measurable results. Nice to have: Agile, CI/CD.",
+    "required_skills": [
+      "Problem Solving",
+      "Algorithms",
+      "Git",
+      "Data Structures",
+      "OOP",
+      "AWS",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Agile",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": 105,
+    "title": "Lead Application Developer",
+    "company": "Nimbus Labs",
+    "domain": "Software Engineer",
+    "level": "Lead",
+    "location": "Hyderabad",
+    "description": "Nimbus Labs is hiring a Lead Application Developer (8+ years experience) to design, code, test and maintain scalable software systems. You will work with Data Structures, Git, Algorithms, Problem Solving, OOP, Linux and Docker, collaborate with product and engineering teams, and deliver measurable results. Nice to have: SQL, Unit Testing.",
+    "required_skills": [
+      "Data Structures",
+      "Git",
+      "Algorithms",
+      "Problem Solving",
+      "OOP",
+      "Linux",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "SQL",
+      "Unit Testing"
+    ]
+  }
+]
