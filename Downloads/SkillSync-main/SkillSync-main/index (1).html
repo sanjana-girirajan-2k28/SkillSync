@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18233a">
+  <title>SkillSync | Career Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2318233a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#18233a; --navy-2:#22304d; --paper:#f3f5f8; --card:#fff;
+      --ink:#172033; --muted:#69738a; --line:#dde2ea; --blue:#566fe8;
+      --blue-soft:#edf0ff; --green:#168564; --green-soft:#e7f5ef;
+      --amber:#b36a12; --amber-soft:#fff3df; --red:#c44f48; --red-soft:#fdecea;
+      --shadow:0 10px 30px rgba(24,35,58,.07);
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; font:15px/1.55 "Manrope",system-ui,sans-serif;
+      color:var(--ink); background:var(--paper);
+      display:grid; grid-template-columns:268px minmax(0,1fr);
+    }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    aside {
+      position:sticky; top:0; height:100vh; padding:30px 22px;
+      background:var(--navy); color:#fff; overflow-y:auto;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800; letter-spacing:-.04em; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#fff; color:var(--navy); }
+    .tag { margin:8px 0 28px 44px; color:#adb7ca; font-size:12px; }
+    nav { display:flex; flex-direction:column; gap:5px; }
+    nav button {
+      all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:12px;
+      min-height:48px; padding:8px 10px; border-radius:9px; color:#bfc7d7; cursor:pointer;
+      transition:.18s ease;
+    }
+    nav button:hover:not(:disabled) { background:rgba(255,255,255,.07); color:#fff; }
+    nav button.active { background:#fff; color:var(--navy); box-shadow:0 8px 20px rgba(0,0,0,.12); }
+    nav button:disabled { opacity:.38; cursor:not-allowed; }
+    nav button:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible { outline:3px solid #9eacff; outline-offset:2px; }
+    nav .n {
+      width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:50%;
+      border:1px solid #5c6880; font-size:12px; font-weight:800;
+    }
+    nav button.active .n { border-color:var(--blue); color:var(--blue); }
+    nav button.done .n { border-color:#55c8a4; background:#55c8a4; color:#132a25; }
+    nav .t { font-size:13px; font-weight:700; }
+    main { min-width:0; padding:38px clamp(24px,5vw,72px) 64px; }
+    .shell { max-width:980px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+    .account-tools { display:flex; align-items:center; gap:8px; }
+    .account-tools .btn { margin:0; min-height:36px; padding:8px 12px; }
+    .account-name { color:var(--muted); font-size:12px; font-weight:700; }
+    .history-backdrop { position:fixed; inset:0; z-index:5; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(14,22,38,.56); }
+    .history-backdrop.open { display:flex; }
+    .history-dialog { width:min(660px,100%); max-height:85vh; overflow:auto; padding:24px; border-radius:14px; background:#fff; box-shadow:var(--shadow); }
+    .history-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .history-head h2 { margin:0 0 6px; }
+    .history-item { padding:12px 0; border-bottom:1px solid var(--line); }
+    .history-item:last-child { border:0; }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .step-status { color:var(--muted); font-size:12px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:7px 12px; }
+    .panel { display:none; animation:reveal .24s ease-out; }
+    .panel.active { display:block; }
+    @keyframes reveal { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    h1 { margin:4px 0 8px; max-width:780px; font-size:clamp(32px,4.3vw,48px); line-height:1.08; letter-spacing:-.055em; }
+    h2 { margin:28px 0 12px; font-size:18px; letter-spacing:-.02em; }
+    .lead { max-width:650px; margin:0 0 26px; color:var(--muted); font-size:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:12px; box-shadow:0 3px 12px rgba(24,35,58,.025); }
+    .drop {
+      min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      border:1.5px dashed #bac4d5; border-radius:14px; background:var(--card); cursor:pointer;
+      transition:.18s ease; text-align:center;
+    }
+    .drop:hover,.drop.over { border-color:var(--blue); background:var(--blue-soft); transform:translateY(-1px); }
+    .upload-icon { width:48px; height:48px; display:grid; place-items:center; margin-bottom:10px; border-radius:14px; background:var(--blue-soft); color:var(--blue); font-size:23px; }
+    .drop b { font-size:16px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .err { color:var(--red); font-weight:700; padding:12px 14px; border-radius:8px; background:var(--red-soft); }
+    .btn {
+      all:unset; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+      min-height:42px; margin-top:14px; padding:10px 16px; border-radius:8px;
+      background:var(--blue); color:#fff; font-size:13px; font-weight:800; cursor:pointer;
+      transition:.18s ease;
+    }
+    .btn:hover { background:#465fd0; transform:translateY(-1px); box-shadow:0 8px 18px rgba(86,111,232,.18); }
+    .btn.ghost { background:#fff; color:var(--blue); border:1px solid #bdc7f4; box-shadow:none; }
+    .btn.ghost:hover { background:var(--blue-soft); }
+    .btn:disabled,.btn[aria-busy="true"] { opacity:.55; pointer-events:none; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .chip { padding:5px 10px; border-radius:99px; background:var(--blue-soft); color:#4054a9; font-size:12px; font-weight:700; }
+    .chip.ok { background:var(--green-soft); color:#157153; }
+    .chip.bad { background:var(--red-soft); color:#9a403a; }
+    .match { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 18px; align-items:center; }
+    .score { font-size:32px; line-height:1; font-weight:800; letter-spacing:-.05em; text-align:right; }
+    .bar { height:7px; overflow:hidden; border-radius:99px; background:#e8ebf1; }
+    .bar i { display:block; height:100%; border-radius:99px; transition:width .55s ease; }
+    .row { display:grid; grid-template-columns:minmax(130px,.7fr) minmax(140px,1.4fr) 88px; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+    .row:last-child { border:0; }
+    .row small { color:var(--muted); }
+    .qtext { white-space:pre-wrap; font-size:17px; font-weight:800; }
+    .opt { width:100%; display:block; margin:0 0 8px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); text-align:left; white-space:pre-wrap; }
+    .opt:hover:not(:disabled) { border-color:#8799ec; background:#fafbff; }
+    .opt:disabled { cursor:default; }
+    .opt.right { border-color:#79bda6; background:var(--green-soft); }
+    .opt.wrong { border-color:#dd918a; background:var(--red-soft); }
+    .big { font-size:54px; line-height:1; font-weight:800; letter-spacing:-.06em; }
+    .phase { margin:0 0 16px; padding:2px 0 2px 18px; border-left:3px solid var(--blue); }
+    .phase h3 { margin:0; font-size:16px; }
+    ul { margin:7px 0 0; padding-left:20px; }
+    .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric b { display:block; margin-top:4px; font-size:20px; }
+    .loading { display:flex; align-items:center; gap:10px; color:var(--muted); }
+    .spinner { width:18px; height:18px; border:2px solid var(--line); border-top-color:var(--blue); border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:820px) {
+      body { display:block; }
+      aside { position:static; height:auto; padding:14px 16px 10px; }
+      .tag { display:none; }
+      nav { margin-top:12px; flex-direction:row; overflow-x:auto; padding-bottom:4px; }
+      nav button { width:auto; min-width:44px; padding:7px; justify-content:center; }
+      nav button .t { display:none; }
+      main { padding:26px 18px 48px; }
+      .topbar { margin-bottom:22px; }
+      .summary-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      h1 { font-size:34px; }
+      .row { grid-template-columns:1fr; gap:7px; }
+      .match { grid-template-columns:1fr auto; }
+      .step-status { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="brand-mark">S</span> SkillSync</div>
+    <p class="tag">Career intelligence platform</p>
+    <nav id="nav" aria-label="Career analysis steps"></nav>
+  </aside>
+  <main>
+    <div class="shell">
+      <div class="topbar">
+        <span class="eyebrow">Career profile</span>
+        <div class="account-tools" id="account-tools"><span class="step-status" id="step-status">Resume required</span></div>
+      </div>
+      <section class="panel active" id="p-upload">
+        <h1>Turn your resume into a career plan.</h1>
+        <p class="lead">Upload a PDF or DOCX to identify your strengths, verify your skills and find roles that match your experience.</p>
+        <label class="drop" id="drop" for="file">
+          <span class="upload-icon">↑</span>
+          <b>Drop your resume here</b>
+          <span class="muted">or click to browse · PDF or DOCX · 5 MB maximum</span>
+        </label>
+        <input type="file" id="file" accept=".pdf,.docx" hidden>
+        <div id="upload-out"></div>
+      </section>
+      <section class="panel" id="p-skills"><h1>Your skill profile</h1><p class="lead">Skills detected across your experience and grouped by discipline.</p><div id="skills-out"></div></section>
+      <section class="panel" id="p-assess"><h1>Verify your capabilities</h1><p class="lead">Adaptive questions measure demonstrated ability and strengthen your role matching.</p><div id="assess-out"></div></section>
+      <section class="panel" id="p-match"><h1>Roles aligned with your profile</h1><p class="lead">The strongest matches combine semantic relevance with required-skill coverage.</p><div id="match-out"></div></section>
+      <section class="panel" id="p-gaps"><h1>Close your skill gaps</h1><p class="lead" id="gap-lead">Choose a role to see the skills that will improve your readiness.</p><div id="gaps-out"></div></section>
+      <section class="panel" id="p-report"><h1>Your career roadmap</h1><p class="lead">A focused plan for the role you have selected.</p><div id="report-out"></div></section>
+    </div>
+  </main>
+  <div class="history-backdrop" id="history-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="history-dialog">
+      <div class="history-head"><div><h2 id="history-title">Your profile & history</h2><div class="muted" id="history-account"></div></div><button class="btn ghost" id="close-history">Close</button></div>
+      <div id="history-content"></div>
+    </div>
+  </div>
+  <script>
+    const STEPS=[["upload","Upload resume"],["skills","View skills"],["assess","Take assessment"],["match","Job matches"],["gaps","Skill gaps"],["report","Career report"]];
+    const S={cid:null,jobId:null,done:new Set(),matches:[]};
+    let accountState={enabled:false,authenticated:false};
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const chips=(a,c="")=>`<div class="chips">${(a||[]).map(x=>`<span class="chip ${c}">${esc(x)}</span>`).join("")||(c?'<span class="muted">None detected</span>':"")}</div>`;
+    const color=v=>v>=70?"var(--green)":v>=40?"var(--amber)":"var(--red)";
+    const bar=(v,c=color(v))=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></i></div>`;
+    const loading=text=>`<div class="loading"><span class="spinner"></span><span>${esc(text)}</span></div>`;
+    async function api(path,opts){
+      const r=await fetch(path,opts);let d={};try{d=await r.json()}catch{}
+      if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:`Request failed (${r.status})`);
+      return d;
+    }
+    function renderNav(active){
+      const activeIndex=STEPS.findIndex(([k])=>k===active);
+      if($("step-status"))$("step-status").textContent=S.cid?`Step ${activeIndex+1} of ${STEPS.length}`:"Resume required";
+      $("nav").innerHTML=STEPS.map(([k,l],i)=>{
+        const locked=i>0&&!S.cid;
+        return `<button data-k="${k}" class="${k===active?"active":""} ${S.done.has(k)?"done":""}" ${locked?"disabled":""} title="${l}"><span class="n">${S.done.has(k)?"✓":i+1}</span><span class="t">${l}</span></button>`;
+      }).join("");
+      $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.k));
+    }
+    async function initAccount(){
+      try{
+        const info=await api("/auth/me");accountState=info;
+        const tools=$("account-tools");
+        if(!info.enabled){tools.innerHTML='<span class="step-status" id="step-status">Resume required</span>';return}
+        if(!info.authenticated){
+          tools.innerHTML='<button class="btn" onclick="location.href=\'/auth/login\'">Continue with Google</button>';
+          return;
+        }
+        tools.innerHTML=`<span class="account-name">${esc(info.user.name)}</span><button class="btn ghost" id="open-history">Profile & history</button><button class="btn ghost" id="sign-out">Sign out</button><span class="step-status" id="step-status">Resume required</span>`;
+        const latest=(info.candidates||[])[0];
+        if(latest){
+          S.cid=latest.candidate_id;S.done.add("upload");S.done.add("skills");
+          const byCategory={};
+          (latest.skills||[]).forEach(skill=>(byCategory[skill.category]||(byCategory[skill.category]=[])).push(skill.name));
+          renderSkills({skills_by_category:byCategory});
+        }
+        $("open-history").onclick=async()=>showHistory(await api("/auth/me"));
+        $("sign-out").onclick=async()=>{await fetch("/auth/logout",{method:"POST"});location.reload()};
+        renderNav(S.cid?"skills":"upload");
+      }catch(e){console.error("Could not load account profile:",e)}
+    }
+    function showHistory(info){
+      $("history-account").textContent=`${info.user.name} · ${info.user.email}`;
+      const candidates=info.candidates||[],history=info.assessment_history||[];
+      $("history-content").innerHTML=`<h3>Saved resume profiles</h3>${candidates.length?candidates.map(c=>`<div class="history-item"><b>${esc(c.name||c.filename||"Resume")}</b><div class="muted">Uploaded ${new Date(c.created_at).toLocaleString()} · ${(c.skills||[]).length} skills</div>${c.education&&c.education.length?`<div style="margin-top:6px"><b>Education</b><div class="muted">${c.education.map(esc).join(" · ")}</div></div>`:""}${c.experience&&c.experience.length?`<div style="margin-top:6px"><b>Experience</b><div class="muted">${c.experience.map(esc).join(" · ")}</div></div>`:""}<div style="margin-top:8px">${chips((c.skills||[]).map(s=>s.name))}</div></div>`).join(""):'<p class="muted">No resumes uploaded yet.</p>'}<h3>Assessment history</h3>${history.length?history.map(h=>`<div class="history-item"><b>${esc(h.skill)}</b> · ${h.score}% <span class="muted">(${h.correct}/${h.total}, ${esc(h.level)})</span><div class="muted">${new Date(h.created_at).toLocaleString()}</div></div>`).join(""):'<p class="muted">Completed assessments will be saved here.</p>'}`;
+      $("history-backdrop").classList.add("open");
+    }
+    $("close-history").onclick=()=>$("history-backdrop").classList.remove("open");
+    $("history-backdrop").addEventListener("click",e=>{if(e.target.id==="history-backdrop")e.currentTarget.classList.remove("open")});
+    function go(k){
+      if(k!=="upload"&&!S.cid)return;
+      document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+k));
+      renderNav(k);
+      window.scrollTo({top:0,behavior:"smooth"});
+      if(k==="assess")loadAssessment();
+      if(k==="match")loadMatches();
+      if(k==="gaps")loadGaps();
+      if(k==="report")loadReport();
+    }
+    const drop=$("drop"),file=$("file");
+    ["dragover","dragenter"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("over")}));
+    ["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("over")}));
+    drop.addEventListener("drop",e=>{if(e.dataTransfer.files[0])upload(e.dataTransfer.files[0])});
+    file.onchange=()=>file.files[0]&&upload(file.files[0]);
+    async function upload(f){
+      if(accountState.enabled&&!accountState.authenticated){$("upload-out").innerHTML='<p class="err">Sign in with Google before uploading your resume.</p>';return}
+      if(!/\.(pdf|docx)$/i.test(f.name)){ $("upload-out").innerHTML='<p class="err">Please choose a PDF or DOCX file.</p>'; return; }
+      if(f.size>5*1024*1024){ $("upload-out").innerHTML='<p class="err">The resume must be 5 MB or smaller.</p>'; return; }
+      const out=$("upload-out");out.innerHTML=loading("Reading your resume…");
+      try{
+        const fd=new FormData();fd.append("file",f);
+        const u=await api("/upload-resume",{method:"POST",body:fd});
+        S.cid=u.candidate_id;S.done=new Set(["upload"]);S.jobId=null;
+        const sk=await api("/extract-skills",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({candidate_id:S.cid})});
+        const sec=(t,a)=>`<h2>${t}</h2>`+(a.length?`<div class="card"><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:'<p class="muted">No content detected in this section.</p>');
+        out.innerHTML=`<div class="card match"><div><b>${esc(u.name||u.filename)}</b><div class="muted">${esc(u.email||"No email found")} · ${sk.skills.length} skills detected</div></div><span class="chip ok">Resume parsed</span></div>`
+          +(u.summary?`<h2>Summary</h2><div class="card">${esc(u.summary)}</div>`:"")
+          +sec("Education",u.education)+sec("Experience",u.experience)+sec("Projects",u.projects)+sec("Certifications",u.certifications)
+          +`<details class="card"><summary>Review extracted resume text</summary><p class="muted" style="white-space:pre-wrap">${esc(u.text_preview)}</p></details>`
+          +'<button class="btn" id="to-skills">View skill profile</button>';
+        $("to-skills").onclick=()=>{S.done.add("skills");renderSkills(sk);go("skills")};
+        renderSkills(sk);renderNav("upload");
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+    }
+    function renderSkills(sk){
+      const cats=Object.entries(sk.skills_by_category||{});
+      $("skills-out").innerHTML=(cats.length?cats.map(([c,a])=>`<div class="card"><b>${esc(c)}</b><div style="margin-top:8px">${chips(a)}</div></div>`).join(""):'<p class="err">No known skills detected. Add a Skills section and upload again.</p>')
+        +(sk.entities&&sk.entities.ORG?`<h2>Organisations mentioned</h2>${chips(sk.entities.ORG)}`:"")
+        +'<button class="btn" id="to-assess">Verify skills</button>';
+      $("to-assess").onclick=()=>go("assess");
+    }
+    const H={"Content-Type":"application/json"};
+    async function loadAssessment(){
+      if(!S.cid)return;
+      const out=$("assess-out");out.innerHTML=loading("Loading your assessments…");
+      try{
+        const {skills}=await api(`/assessment/skills?candidate_id=${S.cid}`);
+        if(!skills.length){out.innerHTML='<p class="muted">No skills are available for testing yet.</p>';return}
+        out.innerHTML=skills.map(s=>`<div class="card match"><div><b>${esc(s.name)}</b><div class="muted">${s.score!=null?`${esc(s.level)} · ${s.score}% · ${esc(s.confidence)} confidence`:s.testable?"Not tested yet":"Requires a Gemini API key"}</div></div><button class="btn ghost" data-skill="${esc(s.name)}" ${s.testable?"":"disabled"}>${s.score!=null?"Retake":"Start test"}</button></div>`).join("")+'<button class="btn" id="to-match">Find job matches</button>';
+        out.querySelectorAll("[data-skill]").forEach(b=>b.onclick=()=>runTest(b.dataset.skill));
+        $("to-match").onclick=()=>go("match");
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+    }
+    async function runTest(skill){
+      const out=$("assess-out");out.innerHTML=loading(`Preparing ${skill} questions…`);
+      try{
+        const st=await api("/assessment",{method:"POST",headers:H,body:JSON.stringify({candidate_id:S.cid,skill})});
+        showQ(skill,st.session_id,st.question,st.progress);
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back</button>`;$("back").onclick=loadAssessment}
+    }
+    function showQ(skill,sid,q,p){
+      const out=$("assess-out");
+      out.innerHTML=`<div class="muted">${esc(skill)} · Question ${p.answered+1} of up to ${p.max}</div><div style="margin:8px 0 14px">${bar(Math.round(p.answered/p.max*100),"var(--blue)")}</div>
+        <div class="card"><div class="qtext">${esc(q.question)}</div><div style="margin-top:14px">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+      out.querySelectorAll(".opt").forEach(b=>b.onclick=()=>sendAnswer(skill,sid,q,+b.dataset.i));
+    }
+    async function sendAnswer(skill,sid,q,i){
+      const opts=document.querySelectorAll(".opt");opts.forEach(b=>b.disabled=true);
+      try{
+        const r=await api("/assessment/answer",{method:"POST",headers:H,body:JSON.stringify({session_id:sid,question_id:q.id,answer:i})});
+        opts[r.correct_answer].classList.add("right");if(!r.correct&&opts[i])opts[i].classList.add("wrong");
+        $("fb").innerHTML=`<p><b>${r.correct?"Correct":"Not quite"}</b> · ${esc(r.explanation)}</p><button class="btn" id="nxt">${r.done?"See result":"Next question"}</button>`;
+        $("nxt").onclick=()=>r.done?showResult(r.result):showQ(skill,sid,r.next_question,r.progress);
+      }catch(e){$("fb").innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back</button>`;$("back").onclick=loadAssessment}
+    }
+    function showResult(r){
+      S.done.add("assess");renderNav("assess");
+      const bd=r.by_difficulty;
+      $("assess-out").innerHTML=`<div class="card"><b>${esc(r.skill)}</b><div class="big" style="color:${color(r.score)}">${r.score}%</div><div>${esc(r.level)} · ${esc(r.confidence)} confidence</div><div class="muted" style="margin-top:8px">${r.correct} of ${r.total} correct · Easy ${bd.easy.correct}/${bd.easy.total} · Medium ${bd.medium.correct}/${bd.medium.total} · Hard ${bd.hard.correct}/${bd.hard.total}</div></div><button class="btn" id="more">Test another skill</button>`;
+      $("more").onclick=loadAssessment;
+    }
+    async function loadMatches(){
+      if(!S.cid)return;
+      const out=$("match-out");out.innerHTML=loading("Comparing your profile with available jobs…");
+      try{
+        const {matches}=await api(`/match-jobs?candidate_id=${S.cid}`);S.matches=matches;S.done.add("match");renderNav("match");
+        out.innerHTML=matches.map(m=>`<div class="card"><div class="match"><div><b>${esc(m.title)}</b><div class="muted">${esc(m.company)} · ${esc(m.location)} · ${esc(m.domain)}</div></div><div class="score" style="color:${color(m.match_score)}">${m.match_score}%</div></div><div style="margin:10px 0">${bar(m.match_score)}</div><div class="muted">Semantic similarity ${m.similarity}% · Required-skill coverage ${m.skill_overlap}%</div><div style="margin-top:10px">${chips(m.matched_skills,"ok")}${m.missing_skills.length?`<div style="margin-top:7px">${chips(m.missing_skills,"bad")}</div>`:""}</div><button class="btn ghost" data-job="${m.job_id}">Analyse this role</button></div>`).join("");
+        out.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{S.jobId=+b.dataset.job;go("gaps")});
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+    }
+    async function loadGaps(){
+      if(!S.cid)return;
+      const out=$("gaps-out");out.innerHTML=loading("Analysing role readiness…");
+      try{
+        const g=await api(`/skill-gaps?candidate_id=${S.cid}`+(S.jobId?`&job_id=${S.jobId}`:""));
+        S.jobId=g.job_id;S.done.add("gaps");renderNav("gaps");
+        $("gap-lead").textContent=`${g.job_title} at ${g.company}`;
+        out.innerHTML=`<div class="summary-grid"><div class="metric"><span class="muted">Role readiness</span><b style="color:${color(g.readiness_score)}">${g.readiness_score}%</b></div><div class="metric"><span class="muted">Overall gap</span><b>${g.overall_gap_score}%</b></div><div class="metric"><span class="muted">Target role</span><b style="font-size:14px">${esc(g.job_title)}</b></div></div><div class="card" style="margin-top:12px">`+g.details.map(d=>`<div class="row"><div><b>${esc(d.skill)}</b><br><small>${esc(d.type)}${d.verified?" · verified":" · from resume"}</small></div>${bar(d.proficiency)}<span style="color:${d.status==="strong"?"var(--green)":d.status==="weak"?"var(--amber)":"var(--red)"};font-weight:800">${d.status==="missing"?"Missing":d.gap_score+"% gap"}</span></div>`).join("")+`</div><button class="btn" id="to-report">Build my career report</button>`;
+        $("to-report").onclick=()=>go("report");
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+    }
+    async function loadReport(){
+      if(!S.cid)return;
+      const out=$("report-out");out.innerHTML=loading("Building your career roadmap…");
+      try{
+        const d=await api(`/career-report?candidate_id=${S.cid}`+(S.jobId?`&job_id=${S.jobId}`:""));
+        const r=d.report;S.done.add("report");renderNav("report");
+        out.innerHTML=`<div class="card"><b>${esc(d.job.title)} · ${esc(d.job.company)}</b><p>${esc(r.summary)}</p><div class="muted">Source: ${esc(r.source)}</div></div><h2>Strengths</h2>${chips(r.strengths||[],"ok")}<h2>Learning roadmap</h2>${(r.roadmap||[]).map(p=>`<div class="phase"><h3>${esc(p.phase)} <span class="muted">· ${esc(p.duration)}</span></h3><div class="muted">${esc(p.focus)}</div><ul>${(p.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`).join("")}<h2>Certifications</h2>${(r.certifications||[]).map(c=>`<div class="card"><b>${esc(c.name)}</b> <span class="muted">· ${esc(c.provider)}</span><div>${esc(c.why)}</div></div>`).join("")}<h2>Project ideas</h2>${(r.projects||[]).map(p=>`<div class="card"><b>${esc(p.title)}</b><div>${esc(p.description)}</div><div style="margin-top:8px">${chips(p.skills||[])}</div></div>`).join("")}<h2>Guidance</h2><div class="card">${esc(r.guidance)}</div>`;
+      }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
+    }
+    renderNav("upload");
+    initAccount();
+  </script>
+</body>
+</html>
