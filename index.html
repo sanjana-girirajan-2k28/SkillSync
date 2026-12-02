@@ -18,6 +18,7 @@
       --shadow:0 10px 30px rgba(24,35,58,.07);
     }
     * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
     body {
       margin:0; min-height:100vh; font:15px/1.55 "Manrope",system-ui,sans-serif;
       color:var(--ink); background:var(--paper);
@@ -57,6 +58,16 @@
     .account-name { color:var(--muted); font-size:12px; font-weight:700; }
     .history-backdrop { position:fixed; inset:0; z-index:5; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(14,22,38,.56); }
     .history-backdrop.open { display:flex; }
+    .auth-backdrop { position:fixed; inset:0; z-index:6; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(14,22,38,.66); }
+    .auth-backdrop.open { display:flex; }
+    .auth-dialog { width:min(440px,100%); padding:26px; border-radius:14px; background:#fff; box-shadow:var(--shadow); }
+    .auth-dialog h2 { margin:0 0 6px; }
+    .auth-dialog label { display:block; margin:14px 0 6px; font-size:13px; font-weight:700; }
+    .auth-dialog input { width:100%; min-height:42px; padding:9px 11px; border:1px solid var(--line); border-radius:8px; }
+    .auth-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+    .auth-actions .btn { margin:0; }
+    .auth-switch { border:0; background:none; color:var(--blue); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .auth-error { display:none; margin-top:14px; }
     .history-dialog { width:min(660px,100%); max-height:85vh; overflow:auto; padding:24px; border-radius:14px; background:#fff; box-shadow:var(--shadow); }
     .history-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
     .history-head h2 { margin:0 0 6px; }
@@ -173,6 +184,28 @@
       <div id="history-content"></div>
     </div>
   </div>
+  <div class="auth-backdrop" id="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-dialog">
+      <h2 id="auth-title">Sign in to SkillSync</h2>
+      <p class="muted" id="auth-description">Sign in to save your resume profile and assessment history.</p>
+      <form id="auth-form">
+        <div id="auth-name-field" hidden>
+          <label for="auth-name">Name</label>
+          <input id="auth-name" name="name" autocomplete="name" maxlength="150">
+        </div>
+        <label for="auth-email">Email</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="255" required>
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+        <p class="err auth-error" id="auth-error" role="alert"></p>
+        <div class="auth-actions">
+          <button class="btn" type="submit" id="auth-submit">Sign in</button>
+          <button class="auth-switch" type="button" id="auth-switch">Create an account</button>
+          <a class="btn ghost" id="google-login" href="/auth/login" hidden>Continue with Google</a>
+        </div>
+      </form>
+    </div>
+  </div>
   <script>
     const STEPS=[["upload","Upload resume"],["skills","View skills"],["assess","Take assessment"],["match","Job matches"],["gaps","Skill gaps"],["report","Career report"]];
     const S={cid:null,jobId:null,done:new Set(),matches:[]};
@@ -188,6 +221,38 @@
       if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:`Request failed (${r.status})`);
       return d;
     }
+    let authMode="login";
+    function openAuth(mode){
+      authMode=mode;
+      const registering=mode==="register";
+      $("auth-title").textContent=registering?"Create your SkillSync account":"Sign in to SkillSync";
+      $("auth-description").textContent=registering?"Create an account to save your resume profile and assessment history.":"Sign in to access your saved resume profiles and assessments.";
+      $("auth-name-field").hidden=!registering;
+      $("auth-name").required=registering;
+      $("auth-password").minLength=registering?8:1;
+      $("auth-password").autocomplete=registering?"new-password":"current-password";
+      $("auth-submit").textContent=registering?"Create account":"Sign in";
+      $("auth-switch").textContent=registering?"Already have an account? Sign in":"Create an account";
+      $("auth-error").style.display="none";
+      $("auth-error").textContent="";
+      $("auth-backdrop").classList.add("open");
+      (registering?$("auth-name"):$("auth-email")).focus();
+    }
+    $("auth-switch").onclick=()=>openAuth(authMode==="login"?"register":"login");
+    $("auth-form").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const body={email:$("auth-email").value,password:$("auth-password").value};
+      if(authMode==="register")body.name=$("auth-name").value;
+      try{
+        await api(authMode==="register"?"/auth/register":"/auth/login",{
+          method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
+        });
+        location.reload();
+      }catch(error){
+        $("auth-error").textContent=error.message;
+        $("auth-error").style.display="block";
+      }
+    });
     function renderNav(active){
       const activeIndex=STEPS.findIndex(([k])=>k===active);
       if($("step-status"))$("step-status").textContent=S.cid?`Step ${activeIndex+1} of ${STEPS.length}`:"Resume required";
@@ -201,9 +266,13 @@
       try{
         const info=await api("/auth/me");accountState=info;
         const tools=$("account-tools");
-        if(!info.enabled){tools.innerHTML='<span class="step-status" id="step-status">Resume required</span>';return}
         if(!info.authenticated){
-          tools.innerHTML='<button class="btn" onclick="location.href=\'/auth/login\'">Continue with Google</button>';
+          tools.innerHTML='<button class="btn" id="open-sign-in">Sign in</button><button class="btn ghost" id="open-register">Create account</button>';
+          $("open-sign-in").onclick=()=>openAuth("login");
+          $("open-register").onclick=()=>openAuth("register");
+          $("google-login").hidden=!info.google_enabled;
+          renderNav("upload");
+          openAuth("login");
           return;
         }
         tools.innerHTML=`<span class="account-name">${esc(info.user.name)}</span><button class="btn ghost" id="open-history">Profile & history</button><button class="btn ghost" id="sign-out">Sign out</button><span class="step-status" id="step-status">Resume required</span>`;
@@ -215,7 +284,7 @@
           renderSkills({skills_by_category:byCategory});
         }
         $("open-history").onclick=async()=>showHistory(await api("/auth/me"));
-        $("sign-out").onclick=async()=>{await fetch("/auth/logout",{method:"POST"});location.reload()};
+        $("sign-out").onclick=async()=>{await api("/auth/logout",{method:"POST"});location.reload()};
         renderNav(S.cid?"skills":"upload");
       }catch(e){console.error("Could not load account profile:",e)}
     }
@@ -243,7 +312,7 @@
     drop.addEventListener("drop",e=>{if(e.dataTransfer.files[0])upload(e.dataTransfer.files[0])});
     file.onchange=()=>file.files[0]&&upload(file.files[0]);
     async function upload(f){
-      if(accountState.enabled&&!accountState.authenticated){$("upload-out").innerHTML='<p class="err">Sign in with Google before uploading your resume.</p>';return}
+      if(accountState.enabled&&!accountState.authenticated){$("upload-out").innerHTML='<p class="err">Sign in before uploading your resume.</p>';openAuth("login");return}
       if(!/\.(pdf|docx)$/i.test(f.name)){ $("upload-out").innerHTML='<p class="err">Please choose a PDF or DOCX file.</p>'; return; }
       if(f.size>5*1024*1024){ $("upload-out").innerHTML='<p class="err">The resume must be 5 MB or smaller.</p>'; return; }
       const out=$("upload-out");out.innerHTML=loading("Reading your resume…");

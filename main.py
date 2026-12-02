@@ -5,7 +5,7 @@ from typing import Optional
 
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
@@ -31,6 +31,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)
+    if "password_hash" not in {column["name"] for column in inspect(engine).get_columns("accounts")}:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE accounts ADD COLUMN password_hash VARCHAR(255)"))
     if "user_id" not in {column["name"] for column in inspect(engine).get_columns("candidates")}:
         with engine.begin() as conn:
             conn.execute(text("ALTER TABLE candidates ADD COLUMN user_id INTEGER REFERENCES accounts(id)"))
@@ -51,15 +54,15 @@ def _candidate(db: Session, cid: int, user: Optional[models.Account] = None) -> 
     c = db.get(models.Candidate, cid)
     if not c:
         raise HTTPException(404, f"Candidate {cid} not found. Upload a resume first.")
-    if auth.configured() and (user is None or c.user_id != user.id):
+    if auth.authentication_enabled() and (user is None or c.user_id != user.id):
         raise HTTPException(404, f"Candidate {cid} not found. Upload a resume first.")
     return c
 
 
 def get_authenticated_account(request: Request, db: Session = Depends(get_db)) -> Optional[models.Account]:
     user = auth.current_account(request, db)
-    if auth.configured() and user is None:
-        raise HTTPException(401, "Sign in with Google to continue.")
+    if auth.authentication_enabled() and user is None:
+        raise HTTPException(401, "Sign in to continue.")
     return user
 
 
@@ -91,7 +94,25 @@ def index():
 
 @app.get("/auth/status")
 def auth_status():
-    return {"enabled": auth.configured()}
+    return {"enabled": auth.authentication_enabled(), "google_enabled": auth.configured()}
+
+
+@app.post("/auth/register")
+def auth_register(req: schemas.RegisterRequest, request: Request, db: Session = Depends(get_db)):
+    account = auth.create_password_account(db, req.name, req.email, req.password)
+    response = JSONResponse({"authenticated": True})
+    auth.set_session_cookie(response, request, account.id)
+    return response
+
+
+@app.post("/auth/login")
+def password_login(req: schemas.LoginRequest, request: Request, db: Session = Depends(get_db)):
+    account = auth.authenticate_password(db, req.email, req.password)
+    if account is None:
+        raise HTTPException(401, "Email or password is incorrect.")
+    response = JSONResponse({"authenticated": True})
+    auth.set_session_cookie(response, request, account.id)
+    return response
 
 
 @app.get("/auth/login", include_in_schema=False)
@@ -111,7 +132,7 @@ def auth_callback(request: Request, code: Optional[str] = None, state: Optional[
 
 @app.post("/auth/logout")
 def auth_logout(request: Request):
-    response = RedirectResponse("/", status_code=303)
+    response = JSONResponse({"authenticated": False})
     response.delete_cookie(auth.SESSION_COOKIE, path="/", httponly=True, secure=auth.cookie_secure(request),
                            samesite="lax")
     response.delete_cookie(auth.STATE_COOKIE, path="/", httponly=True, secure=auth.cookie_secure(request),
@@ -123,7 +144,8 @@ def auth_logout(request: Request):
 def auth_me(request: Request, db: Session = Depends(get_db)):
     user = auth.current_account(request, db)
     if user is None:
-        return {"enabled": auth.configured(), "authenticated": False}
+        return {"enabled": auth.authentication_enabled(), "google_enabled": auth.configured(),
+                "authenticated": False}
     candidates = db.query(models.Candidate).filter_by(user_id=user.id).order_by(
         models.Candidate.created_at.desc()).all()
     candidate_ids = [candidate.id for candidate in candidates]
@@ -136,7 +158,7 @@ def auth_me(request: Request, db: Session = Depends(get_db)):
                     "level": result.level, "correct": result.correct, "total": result.total,
                     "created_at": result.created_at.isoformat()} for result in results]
     return {
-        "enabled": auth.configured(), "authenticated": True,
+        "enabled": auth.authentication_enabled(), "google_enabled": auth.configured(), "authenticated": True,
         "user": {"name": user.name, "email": user.email, "picture": user.picture},
         "candidates": [{"candidate_id": c.id, "filename": c.filename, "name": c.name, "email": c.email,
                         "phone": c.phone, "education": c.education, "experience": c.experience,

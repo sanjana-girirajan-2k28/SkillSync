@@ -9,7 +9,7 @@ AI-based career guidance and job matching: upload a resume, extract skills, veri
 | Resume upload and parsing | `pypdf` / `python-docx` extract text from PDF, DOCX paragraphs, tables, headers and footers; `resume_parser.py` recognizes common heading variants and parses contact details, summary, education, experience, projects and certifications |
 | Skill and entity extraction | spaCy `PhraseMatcher` over an 80+ skill dictionary (`skill_extractor.py`), plus spaCy NER for organisations and places |
 | Skill assessment | Adaptive test per skill (`assessment.py`): Gemini generates and caches questions when configured; dedicated offline banks plus a five-question generic fallback keep every dictionary skill testable without a key. Results and retakes are stored in SQLite history |
-| Accounts and history | Optional Google OpenID Connect sign-in; account details, uploaded resume profiles, and every completed assessment are persisted in SQLite and associated with the signed-in account |
+| Accounts and history | Email/password accounts with optional Google OpenID Connect sign-in; uploaded resume profiles and completed assessments are persisted in SQLite and associated with the signed-in account |
 | Job matching | `all-MiniLM-L6-v2` embeddings and cosine similarity. Final score = 70% semantic similarity + 30% required-skill overlap. Top 5 returned |
 | Skill gaps | Required skills weigh 1.0, preferred 0.5. A skill's proficiency is its quiz score if assessed, 70% if only listed on the resume, 0 if absent |
 | AI recommendations | Gemini returns a roadmap, certifications, project ideas and guidance. Without an API key (or if the call fails) a rule-based report is returned and labelled as such |
@@ -24,7 +24,7 @@ python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
-cp env.example .env               # then add your API and OAuth settings
+cp env.example .env               # optional: add a Gemini key or Google OAuth settings
 uvicorn main:app --reload
 ```
 
@@ -35,34 +35,24 @@ Copy-Item env.example .env
 notepad .env
 ```
 
-Set `GEMINI_API_KEY` if you want AI-generated assessments and career reports. Google sign-in settings are described below. Save `.env` and restart the server after changing settings. Keep `.env` private; do not paste credentials into chat or commit them. The app reads this file from the `SkillSync` folder even if you launch the server from another directory.
+Email/password registration and login are available by default from the dashboard. Passwords must be at least 8 characters and are stored as scrypt hashes; sign-in sessions use HTTP-only cookies. Set a persistent, randomly generated `SESSION_SECRET` in `.env` for sessions that should survive server restarts; without it, a random secret is generated each time the app starts. Set `GEMINI_API_KEY` if you want AI-generated assessments and career reports. Save `.env` and restart the server after changing settings. Keep `.env` private; do not paste credentials into chat or commit them. The app reads this file from the `SkillSync` folder even if you launch the server from another directory.
 
-### Google sign-in and saved history
+### Optional Google sign-in
 
-Google sign-in requires an OAuth client from Google Cloud Console (OAuth consent screen plus a Web application client). Add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and a strong random `SESSION_SECRET` to `.env`. Register `http://127.0.0.1:8000/auth/callback` as an authorized redirect URI for local development and set `GOOGLE_REDIRECT_URI` to that exact URI. Generate the session secret in PowerShell with:
+Google sign-in requires an OAuth client from Google Cloud Console (OAuth consent screen plus a Web application client). Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to `.env`. Register `http://127.0.0.1:8000/auth/callback` as an authorized redirect URI for local development and set `GOOGLE_REDIRECT_URI` to that exact URI. To generate a persistent session secret in PowerShell:
 
 ```powershell
 $bytes = New-Object byte[] 32
 [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
 $secret = [Convert]::ToBase64String($bytes)
 $path = (Resolve-Path .env).Path
-$lines = Get-Content $path
-$updated = @()
-$written = $false
-foreach ($line in $lines) {
-    if ($line -match '^SESSION_SECRET=') {
-        if (-not $written) { $updated += "SESSION_SECRET=$secret"; $written = $true }
-    } else {
-        $updated += $line
-    }
-}
-if (-not $written) { $updated += "SESSION_SECRET=$secret" }
-Set-Content -Path $path -Value $updated -Encoding ascii
+(Get-Content $path) -replace '^SESSION_SECRET=.*$', "SESSION_SECRET=$secret" |
+    Set-Content -Path $path -Encoding ascii
 ```
 
-Set the `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` values in `.env` from your Google Cloud OAuth Web application client; do not add duplicate keys. Ensure the registered redirect URI exactly matches `GOOGLE_REDIRECT_URI`. Restart the server after configuring all three required settings (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`). For deployment, use your HTTPS callback URL and set `COOKIE_SECURE=true`. When Google sign-in is configured, resume and candidate endpoints require the signed-in account and only expose that account's profiles. Without OAuth credentials, the application stays in local development mode. Never commit `.env` or paste OAuth secrets into chat.
+Set the `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` values from your Google Cloud OAuth Web application client; do not add duplicate keys. Ensure the registered redirect URI exactly matches `GOOGLE_REDIRECT_URI`, then restart the server. For deployment, use your HTTPS callback URL and set `COOKIE_SECURE=true`. Never commit `.env` or paste OAuth secrets into chat.
 
-The account history view shows saved resume profiles and completed skill assessments. Existing candidates created before sign-in remain unassigned; upload the resume again after signing in to associate it with the account.
+The account history view shows saved resume profiles and completed skill assessments. Profiles created before authentication remain unassigned; upload the resume again after signing in to associate it with an account.
 
 Open http://127.0.0.1:8000 for the dashboard, or http://127.0.0.1:8000/docs for the API.
 
@@ -76,7 +66,9 @@ Open http://127.0.0.1:8000 for the dashboard, or http://127.0.0.1:8000/docs for 
 
 | Route | Purpose |
 |---|---|
-| `GET /auth/login` | Start Google sign-in |
+| `POST /auth/register` | Create an account with name, email, and password |
+| `POST /auth/login` | Sign in with email and password |
+| `GET /auth/login` | Start Google sign-in when configured |
 | `GET /auth/callback` | Complete sign-in and create a secure browser session |
 | `GET /auth/me` | Current account, saved resume profiles, and assessment history |
 | `POST /auth/logout` | End the browser session |

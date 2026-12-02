@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import time
 from typing import Optional
@@ -11,16 +12,22 @@ from typing import Optional
 import requests
 from dotenv import load_dotenv
 from fastapi import HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 import models
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
+SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_urlsafe(32)
 SESSION_COOKIE = "skillsync_session"
 STATE_COOKIE = "skillsync_oauth_state"
 SESSION_TTL = 60 * 60 * 24 * 14
+PASSWORD_HASH_N = 2 ** 14
+PASSWORD_HASH_R = 8
+PASSWORD_HASH_P = 1
+PASSWORD_HASH_BYTES = 64
 GOOGLE_AUTHORIZE = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN = "https://oauth2.googleapis.com/token"
 GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo"
@@ -34,6 +41,10 @@ def any_oauth_setting() -> bool:
     return any(os.getenv(k) for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"))
 
 
+def authentication_enabled() -> bool:
+    return True
+
+
 def redirect_uri(request: Request) -> str:
     return os.getenv("GOOGLE_REDIRECT_URI") or str(request.url_for("google_callback"))
 
@@ -43,10 +54,7 @@ def _b64(data: bytes) -> str:
 
 
 def _sign(payload: str) -> str:
-    secret = os.getenv("SESSION_SECRET")
-    if not secret:
-        raise HTTPException(503, "Login is not configured. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and SESSION_SECRET.")
-    return _b64(hmac.new(secret.encode(), payload.encode(), hashlib.sha256).digest())
+    return _b64(hmac.new(SESSION_SECRET.encode(), payload.encode(), hashlib.sha256).digest())
 
 
 def make_session(account_id: int) -> str:
@@ -76,6 +84,62 @@ def cookie_secure(request: Request) -> bool:
     if configured_value is not None:
         return configured_value.lower() in {"1", "true", "yes"}
     return request.url.scheme == "https"
+
+
+def set_session_cookie(response: Response, request: Request, account_id: int) -> None:
+    response.set_cookie(SESSION_COOKIE, make_session(account_id), max_age=SESSION_TTL, httponly=True,
+                        secure=cookie_secure(request), samesite="lax", path="/")
+
+
+def hash_password(password: str) -> str:
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=PASSWORD_HASH_N,
+                            r=PASSWORD_HASH_R, p=PASSWORD_HASH_P, dklen=PASSWORD_HASH_BYTES,
+                            maxmem=64 * 1024 * 1024)
+    return f"scrypt$1${_b64(salt)}${_b64(digest)}"
+
+
+def verify_password(password: str, stored_hash: Optional[str]) -> bool:
+    if not stored_hash:
+        return False
+    try:
+        algorithm, version, salt_text, digest_text = stored_hash.split("$", 3)
+        if algorithm != "scrypt" or version != "1":
+            return False
+        salt = base64.urlsafe_b64decode(salt_text + "=" * (-len(salt_text) % 4))
+        expected = base64.urlsafe_b64decode(digest_text + "=" * (-len(digest_text) % 4))
+        actual = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=PASSWORD_HASH_N,
+                                r=PASSWORD_HASH_R, p=PASSWORD_HASH_P, dklen=PASSWORD_HASH_BYTES,
+                                maxmem=64 * 1024 * 1024)
+        return hmac.compare_digest(actual, expected)
+    except (ValueError, TypeError):
+        return False
+
+
+def create_password_account(db: Session, name: str, email: str, password: str) -> models.Account:
+    name = name.strip()
+    email = email.strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        raise HTTPException(422, "Enter a valid email address.")
+    if db.query(models.Account).filter_by(email=email).one_or_none():
+        raise HTTPException(409, "An account with this email already exists.")
+    account = models.Account(google_sub="local_" + secrets.token_urlsafe(24), email=email, name=name,
+                             password_hash=hash_password(password))
+    db.add(account)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "An account with this email already exists.") from None
+    db.refresh(account)
+    return account
+
+
+def authenticate_password(db: Session, email: str, password: str) -> Optional[models.Account]:
+    account = db.query(models.Account).filter_by(email=email.strip().lower()).one_or_none()
+    if account is None or not verify_password(password, account.password_hash):
+        return None
+    return account
 
 
 def login_redirect(request: Request) -> RedirectResponse:
@@ -138,15 +202,12 @@ def google_callback(request: Request, db: Session, code: str, state: str) -> Red
     db.commit()
     db.refresh(account)
     response = RedirectResponse("/", status_code=303)
-    response.set_cookie(SESSION_COOKIE, make_session(account.id), max_age=SESSION_TTL, httponly=True,
-                        secure=cookie_secure(request), samesite="lax", path="/")
+    set_session_cookie(response, request, account.id)
     response.delete_cookie(STATE_COOKIE, path="/", httponly=True, secure=cookie_secure(request), samesite="lax")
     return response
 
 
 def current_account(request: Request, db: Session) -> Optional[models.Account]:
-    if not configured():
-        return None
     account_id = read_session(request.cookies.get(SESSION_COOKIE))
     if account_id is None:
         return None
