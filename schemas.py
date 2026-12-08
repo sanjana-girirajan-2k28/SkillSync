@@ -17,6 +17,10 @@ class AnswerRequest(BaseModel):
     answer: int          # index of the chosen option
 
 
+class FinishAssessment(BaseModel):
+    session_id: str
+
+
 class SkillOut(BaseModel):
     name: str
     category: str

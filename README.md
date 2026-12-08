@@ -8,7 +8,7 @@ AI-based career guidance and job matching: upload a resume, extract skills, veri
 |---|---|
 | Resume upload and parsing | `pypdf` / `python-docx` extract text from PDF, DOCX paragraphs, tables, headers and footers; `resume_parser.py` recognizes common heading variants and parses contact details, summary, education, experience, projects and certifications |
 | Skill and entity extraction | spaCy `PhraseMatcher` over an 80+ skill dictionary (`skill_extractor.py`), plus spaCy NER for organisations and places |
-| Skill assessment | Adaptive test per skill (`assessment.py`): Gemini generates and caches questions when configured; dedicated offline banks plus a five-question generic fallback keep every dictionary skill testable without a key. Results and retakes are stored in SQLite history |
+| Skill assessment | Adaptive, scenario-based test per skill (`assessment.py`): Gemini generates and caches questions when configured; dedicated offline banks plus a five-question generic fallback keep every dictionary skill testable without a key. Each test has a server-enforced 15-minute limit and browser tab/window focus notices (no camera or microphone). Results and retakes are stored in SQLite history |
 | Accounts and history | Optional Google OpenID Connect sign-in; account details, uploaded resume profiles, and every completed assessment are persisted in SQLite and associated with the signed-in account |
 | Job matching | `all-MiniLM-L6-v2` embeddings and cosine similarity. Final score = 70% semantic similarity + 30% required-skill overlap. Top 5 returned |
 | Skill gaps | Required skills weigh 1.0, preferred 0.5. A skill's proficiency is its quiz score if assessed, 70% if only listed on the resume, 0 if absent |
@@ -85,6 +85,7 @@ Open http://127.0.0.1:8000 for the dashboard, or http://127.0.0.1:8000/docs for 
 | `GET /assessment/skills?candidate_id=1` | Candidate skills, whether testable, previous results |
 | `POST /assessment` | `{"candidate_id":1,"skill":"Python"}` starts an adaptive test, returns the first question |
 | `POST /assessment/answer` | `{"session_id":"...","question_id":"g3","answer":1}` returns feedback and the next question or the final result |
+| `POST /assessment/finish` | `{"session_id":"..."}` records the submitted answers when the time limit expires |
 | `GET /match-jobs?candidate_id=1` | Top 5 jobs |
 | `GET /skill-gaps?candidate_id=1&job_id=7` | Gap analysis. `job_id` defaults to the best match |
 | `GET /career-report?candidate_id=1&job_id=7` | Gap summary and AI report |

@@ -103,6 +103,8 @@
     .row:last-child { border:0; }
     .row small { color:var(--muted); }
     .qtext { white-space:pre-wrap; font-size:17px; font-weight:800; }
+    .assessment-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin-bottom:12px; }
+    .assessment-notice { color:var(--amber); font-size:13px; }
     .opt { width:100%; display:block; margin:0 0 8px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); text-align:left; white-space:pre-wrap; }
     .opt:hover:not(:disabled) { border-color:#8799ec; background:#fafbff; }
     .opt:disabled { cursor:default; }
@@ -111,6 +113,9 @@
     .big { font-size:54px; line-height:1; font-weight:800; letter-spacing:-.06em; }
     .phase { margin:0 0 16px; padding:2px 0 2px 18px; border-left:3px solid var(--blue); }
     .phase h3 { margin:0; font-size:16px; }
+    .gap-plan { margin-top:12px; }
+    .gap-plan h3 { margin:0; font-size:16px; }
+    .gap-plan p { margin:8px 0 0; color:var(--muted); }
     ul { margin:7px 0 0; padding-left:20px; }
     .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
     .metric { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
@@ -161,7 +166,7 @@
         <div id="upload-out"></div>
       </section>
       <section class="panel" id="p-skills"><h1>Your skill profile</h1><p class="lead">Skills detected across your experience and grouped by discipline.</p><div id="skills-out"></div></section>
-      <section class="panel" id="p-assess"><h1>Verify your capabilities</h1><p class="lead">Adaptive questions measure demonstrated ability and strengthen your role matching.</p><div id="assess-out"></div></section>
+      <section class="panel" id="p-assess"><h1>Verify your capabilities</h1><p class="lead">Scenario-based questions model real workplace tasks. Each skill assessment has a 15-minute limit; tab or window focus changes are noted. No camera or microphone is used.</p><div id="assess-out"></div></section>
       <section class="panel" id="p-match"><h1>Roles aligned with your profile</h1><p class="lead">The strongest matches combine semantic relevance with required-skill coverage.</p><div id="match-out"></div></section>
       <section class="panel" id="p-gaps"><h1>Close your skill gaps</h1><p class="lead" id="gap-lead">Choose a role to see the skills that will improve your readiness.</p><div id="gaps-out"></div></section>
       <section class="panel" id="p-report"><h1>Your career roadmap</h1><p class="lead">A focused plan for the role you have selected.</p><div id="report-out"></div></section>
@@ -175,7 +180,7 @@
   </div>
   <script>
     const STEPS=[["upload","Upload resume"],["skills","View skills"],["assess","Take assessment"],["match","Job matches"],["gaps","Skill gaps"],["report","Career report"]];
-    const S={cid:null,jobId:null,done:new Set(),matches:[]};
+    const S={cid:null,jobId:null,done:new Set(),matches:[],assessmentTimer:null,assessmentExpiry:null,activeAssessmentSessionId:null,focusWarnings:0,focusAway:false,answerPending:false,finishPending:false};
     let accountState={enabled:false,authenticated:false};
     const $=id=>document.getElementById(id);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -229,6 +234,13 @@
     $("history-backdrop").addEventListener("click",e=>{if(e.target.id==="history-backdrop")e.currentTarget.classList.remove("open")});
     function go(k){
       if(k!=="upload"&&!S.cid)return;
+      if(S.activeAssessmentSessionId&&S.assessmentExpiry){
+        if(k!=="assess"){
+          const notice=$("focus-status");
+          if(notice)notice.textContent="Finish this timed assessment before moving to another section.";
+        }
+        return;
+      }
       document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+k));
       renderNav(k);
       window.scrollTo({top:0,behavior:"smooth"});
@@ -285,28 +297,87 @@
       const out=$("assess-out");out.innerHTML=loading(`Preparing ${skill} questions…`);
       try{
         const st=await api("/assessment",{method:"POST",headers:H,body:JSON.stringify({candidate_id:S.cid,skill})});
+        S.activeAssessmentSessionId=st.session_id;
+        S.assessmentExpiry=st.expires_at*1000;
+        S.focusWarnings=0;S.focusAway=false;S.answerPending=false;S.finishPending=false;
         showQ(skill,st.session_id,st.question,st.progress);
+        S.assessmentTimer=setInterval(()=>updateAssessmentTimer(st.session_id),1000);
+        updateAssessmentTimer(st.session_id);
       }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back</button>`;$("back").onclick=loadAssessment}
+    }
+    function updateFocusNotice(){
+      const notice=$("focus-status");
+      if(!notice)return;
+      notice.textContent=S.focusWarnings
+        ?`Focus change noticed (${S.focusWarnings}). Keep this assessment tab in view.`
+        :"Focus monitoring is active. Switching tabs or windows will be noted.";
+    }
+    function noteFocusLoss(){
+      if(!S.assessmentExpiry||S.focusAway)return;
+      S.focusAway=true;S.focusWarnings++;
+      updateFocusNotice();
+    }
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)noteFocusLoss();else S.focusAway=false});
+    window.addEventListener("blur",noteFocusLoss);
+    window.addEventListener("focus",()=>{if(!document.hidden)S.focusAway=false});
+    function updateAssessmentTimer(sid){
+      if(!S.assessmentExpiry)return;
+      const remaining=Math.max(0,Math.ceil((S.assessmentExpiry-Date.now())/1000));
+      const clock=$("assessment-clock");
+      if(clock)clock.textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,"0")}`;
+      if(remaining===0){
+        if(S.answerPending){
+          const notice=$("focus-status");
+          if(notice)notice.textContent="Time expired. Saving your submitted answers…";
+        }else finishTimedAssessment(sid);
+      }
+    }
+    async function finishTimedAssessment(sid){
+      if(S.finishPending||!S.assessmentExpiry)return;
+      S.finishPending=true;
+      if(S.assessmentTimer){clearInterval(S.assessmentTimer);S.assessmentTimer=null}
+      $("assess-out").innerHTML=loading("Time limit reached. Saving your answers…");
+      try{
+        const r=await api("/assessment/finish",{method:"POST",headers:H,body:JSON.stringify({session_id:sid})});
+        showResult(r.result,true);
+      }catch(e){
+        $("assess-out").innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="retry-finish">Retry saving assessment</button>`;
+        $("retry-finish").onclick=()=>finishTimedAssessment(sid);
+      }finally{S.finishPending=false}
     }
     function showQ(skill,sid,q,p){
       const out=$("assess-out");
-      out.innerHTML=`<div class="muted">${esc(skill)} · Question ${p.answered+1} of up to ${p.max}</div><div style="margin:8px 0 14px">${bar(Math.round(p.answered/p.max*100),"var(--blue)")}</div>
+      out.innerHTML=`<div class="assessment-meta"><b>${esc(skill)} · Question ${p.answered+1} of up to ${p.max} · Time <span id="assessment-clock"></span></b><span id="focus-status" class="assessment-notice" role="status" aria-live="polite"></span></div><div style="margin:8px 0 14px">${bar(Math.round(p.answered/p.max*100),"var(--blue)")}</div>
         <div class="card"><div class="qtext">${esc(q.question)}</div><div style="margin-top:14px">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+      updateFocusNotice();
+      updateAssessmentTimer(sid);
       out.querySelectorAll(".opt").forEach(b=>b.onclick=()=>sendAnswer(skill,sid,q,+b.dataset.i));
     }
     async function sendAnswer(skill,sid,q,i){
       const opts=document.querySelectorAll(".opt");opts.forEach(b=>b.disabled=true);
+      S.answerPending=true;
       try{
         const r=await api("/assessment/answer",{method:"POST",headers:H,body:JSON.stringify({session_id:sid,question_id:q.id,answer:i})});
+        if(r.done&&r.expired){showResult(r.result,true);return}
+        if(r.done){
+          if(S.assessmentTimer){clearInterval(S.assessmentTimer);S.assessmentTimer=null}
+          S.assessmentExpiry=null;S.activeAssessmentSessionId=null;
+        }
         opts[r.correct_answer].classList.add("right");if(!r.correct&&opts[i])opts[i].classList.add("wrong");
         $("fb").innerHTML=`<p><b>${r.correct?"Correct":"Not quite"}</b> · ${esc(r.explanation)}</p><button class="btn" id="nxt">${r.done?"See result":"Next question"}</button>`;
         $("nxt").onclick=()=>r.done?showResult(r.result):showQ(skill,sid,r.next_question,r.progress);
       }catch(e){$("fb").innerHTML=`<p class="err">${esc(e.message)}</p><button class="btn ghost" id="back">Back</button>`;$("back").onclick=loadAssessment}
+      finally{
+        S.answerPending=false;
+        if(S.assessmentExpiry&&Date.now()>=S.assessmentExpiry&&!S.finishPending)finishTimedAssessment(sid);
+      }
     }
-    function showResult(r){
+    function showResult(r,expired=false){
+      if(S.assessmentTimer){clearInterval(S.assessmentTimer);S.assessmentTimer=null}
+      S.assessmentExpiry=null;S.activeAssessmentSessionId=null;S.answerPending=false;S.finishPending=false;
       S.done.add("assess");renderNav("assess");
       const bd=r.by_difficulty;
-      $("assess-out").innerHTML=`<div class="card"><b>${esc(r.skill)}</b><div class="big" style="color:${color(r.score)}">${r.score}%</div><div>${esc(r.level)} · ${esc(r.confidence)} confidence</div><div class="muted" style="margin-top:8px">${r.correct} of ${r.total} correct · Easy ${bd.easy.correct}/${bd.easy.total} · Medium ${bd.medium.correct}/${bd.medium.total} · Hard ${bd.hard.correct}/${bd.hard.total}</div></div><button class="btn" id="more">Test another skill</button>`;
+      $("assess-out").innerHTML=`<div class="card"><b>${esc(r.skill)}</b><div class="big" style="color:${color(r.score)}">${r.score}%</div><div>${esc(r.level)} · ${esc(r.confidence)} confidence</div><div class="muted" style="margin-top:8px">${r.correct} of ${r.total} correct · Easy ${bd.easy.correct}/${bd.easy.total} · Medium ${bd.medium.correct}/${bd.medium.total} · Hard ${bd.hard.correct}/${bd.hard.total}</div>${expired?'<p class="muted">Time expired; answers submitted before the deadline were scored.</p>':""}<p class="muted">Focus changes noted: ${S.focusWarnings}. This is browser focus tracking, not camera-based proctoring.</p></div><button class="btn" id="more">Test another skill</button>`;
       $("more").onclick=loadAssessment;
     }
     async function loadMatches(){
@@ -318,6 +389,15 @@
         out.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{S.jobId=+b.dataset.job;go("gaps")});
       }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
     }
+    function improvementAdvice(d){
+      if(d.status==="missing"&&!d.verified){
+        return `This skill is not demonstrated in your resume or assessment yet. Learn the fundamentals of ${d.skill}, practise with guided exercises, and build a small project to apply it. Then take the assessment to verify your progress.`;
+      }
+      if(d.proficiency<30){
+        return `Your ${d.proficiency}% assessment score suggests the foundations need attention. Review core ${d.skill} concepts, work through beginner exercises, and apply them in a small project before retaking the assessment.`;
+      }
+      return `Your ${d.proficiency}% assessment score shows a developing foundation. Focus practice on the concepts you found difficult, apply ${d.skill} in a small project, and retake the assessment to check your progress.`;
+    }
     async function loadGaps(){
       if(!S.cid)return;
       const out=$("gaps-out");out.innerHTML=loading("Analysing role readiness…");
@@ -325,7 +405,9 @@
         const g=await api(`/skill-gaps?candidate_id=${S.cid}`+(S.jobId?`&job_id=${S.jobId}`:""));
         S.jobId=g.job_id;S.done.add("gaps");renderNav("gaps");
         $("gap-lead").textContent=`${g.job_title} at ${g.company}`;
-        out.innerHTML=`<div class="summary-grid"><div class="metric"><span class="muted">Role readiness</span><b style="color:${color(g.readiness_score)}">${g.readiness_score}%</b></div><div class="metric"><span class="muted">Overall gap</span><b>${g.overall_gap_score}%</b></div><div class="metric"><span class="muted">Target role</span><b style="font-size:14px">${esc(g.job_title)}</b></div></div><div class="card" style="margin-top:12px">`+g.details.map(d=>`<div class="row"><div><b>${esc(d.skill)}</b><br><small>${esc(d.type)}${d.verified?" · verified":" · from resume"}</small></div>${bar(d.proficiency)}<span style="color:${d.status==="strong"?"var(--green)":d.status==="weak"?"var(--amber)":"var(--red)"};font-weight:800">${d.status==="missing"?"Missing":d.gap_score+"% gap"}</span></div>`).join("")+`</div><button class="btn" id="to-report">Build my career report</button>`;
+        const gaps=g.details.filter(d=>d.status!=="strong");
+        const improvementPlan=gaps.length?`<h2>Personalized improvement plan</h2><p class="muted">Prioritized role gaps, using assessment scores where available.</p>`+gaps.map(d=>`<article class="card gap-plan"><h3>${esc(d.skill)}</h3><div class="muted">${esc(d.type)} skill · ${d.verified?`Assessment score: ${d.proficiency}%`:"Not demonstrated yet"}</div><p>${esc(improvementAdvice(d))}</p></article>`).join(""):'<h2>Personalized improvement plan</h2><p class="card">Your assessed and resume-listed skills currently meet this role’s requirements. Keep practising to maintain your proficiency.</p>';
+        out.innerHTML=`<div class="summary-grid"><div class="metric"><span class="muted">Role readiness</span><b style="color:${color(g.readiness_score)}">${g.readiness_score}%</b></div><div class="metric"><span class="muted">Overall gap</span><b>${g.overall_gap_score}%</b></div><div class="metric"><span class="muted">Target role</span><b style="font-size:14px">${esc(g.job_title)}</b></div></div><div class="card" style="margin-top:12px">`+g.details.map(d=>`<div class="row"><div><b>${esc(d.skill)}</b><br><small>${esc(d.type)}${d.verified?" · verified":" · from resume"}</small></div>${bar(d.proficiency)}<span style="color:${d.status==="strong"?"var(--green)":d.status==="weak"?"var(--amber)":"var(--red)"};font-weight:800">${d.status==="missing"?"Missing":d.gap_score+"% gap"}</span></div>`).join("")+`</div>`+improvementPlan+`<button class="btn" id="to-report">Build my career report</button>`;
         $("to-report").onclick=()=>go("report");
       }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}
     }

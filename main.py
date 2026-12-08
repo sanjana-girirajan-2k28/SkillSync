@@ -236,6 +236,20 @@ def answer_question(req: schemas.AnswerRequest, db: Session = Depends(get_db),
         raise HTTPException(400, str(exc))
 
 
+@app.post("/assessment/finish")
+def finish_assessment(req: schemas.FinishAssessment, db: Session = Depends(get_db),
+                      user: Optional[models.Account] = Depends(get_authenticated_account)):
+    session = assess.SESSIONS.get(req.session_id)
+    if session is not None:
+        _candidate(db, session["candidate_id"], user)
+    try:
+        return assess.finish_session(db, req.session_id)
+    except KeyError as exc:
+        raise HTTPException(404, exc.args[0])
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
 @app.get("/match-jobs")
 def match_jobs(candidate_id: int, db: Session = Depends(get_db),
                user: Optional[models.Account] = Depends(get_authenticated_account)):

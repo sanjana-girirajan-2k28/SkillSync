@@ -8,6 +8,7 @@
 """
 import math
 import random
+import time
 import uuid
 from typing import Any, Dict, List, Optional, cast
 
@@ -15,55 +16,56 @@ from recommendation_engine import gemini_available, gemini_json
 
 DIFF_VALUE = {1: 0.2, 2: 0.5, 3: 0.8}     # difficulty on the same 0-1 scale as ability
 MIN_Q, MAX_Q = 5, 8
+TIME_LIMIT_SECONDS = 15 * 60
 SESSIONS: Dict[str, dict] = {}              # in-memory; a test is lost if the server restarts
 
 # Offline fallback: (skill, question, options, index_of_correct_option)
 _BANK = [
-    ("Python", "What does len({1, 2, 2, 3}) return?", ["2", "3", "4", "Error"], 1),
-    ("Python", "Which keyword turns a function into a generator?", ["return", "yield", "lambda", "async"], 1),
-    ("Python", "Which of these types is immutable?", ["list", "dict", "set", "tuple"], 3),
-    ("Python", "Which statement is used to handle exceptions?", ["try", "catch", "except", "finally"], 2),
-    ("Python", "What does *args collect in a function definition?", ["Keyword arguments", "Positional arguments", "A tuple of globals", "A dictionary"], 1),
-    ("SQL", "Which clause filters rows AFTER grouping?", ["WHERE", "HAVING", "GROUP BY", "ORDER BY"], 1),
-    ("SQL", "Which join keeps every row from the left table?", ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "NATURAL JOIN"], 1),
-    ("SQL", "Which constraint uniquely identifies each row and disallows NULL?", ["FOREIGN KEY", "PRIMARY KEY", "CHECK", "DEFAULT"], 1),
-    ("SQL", "Which keyword removes duplicate rows from query results?", ["UNIQUE", "DISTINCT", "GROUP", "LIMIT"], 1),
-    ("SQL", "Which function counts non-NULL values in a column?", ["SUM", "COUNT", "MAX", "AVG"], 1),
-    ("JavaScript", "What does typeof null return?", ["'null'", "'object'", "'undefined'", "'number'"], 1),
-    ("JavaScript", "Which declaration is block-scoped?", ["var", "let", "function", "implicit global"], 1),
-    ("JavaScript", "Promise.all resolves when...", ["any promise resolves", "all promises resolve", "the first one rejects", "a timeout passes"], 1),
-    ("JavaScript", "Which operator checks both value and type?", ["=", "==", "===", "!="], 2),
-    ("JavaScript", "Which method adds an item to the end of an array?", ["push()", "pop()", "shift()", "unshift()"], 0),
-    ("Machine Learning", "Which task is regression?", ["Spam detection", "Predicting house prices", "Labeling images", "Grouping customers"], 1),
-    ("Machine Learning", "Which pattern signals overfitting?", ["High train, low test accuracy", "Low train and test accuracy", "Low train, high test accuracy", "Equal train and test accuracy"], 0),
-    ("Machine Learning", "Which technique helps reduce overfitting?", ["Regularization", "Dropping the validation set", "Raising learning rate", "Adding noise labels"], 0),
-    ("Machine Learning", "What is the purpose of a training and test split?", ["To tune CSS", "To evaluate generalization", "To increase labels", "To reduce RAM usage"], 1),
-    ("Machine Learning", "Which metric is often used for binary classification?", ["F1 score", "Timezone", "Page count", "RGB value"], 0),
-    ("Statistics", "Which measure is most robust to outliers?", ["Mean", "Median", "Range", "Variance"], 1),
-    ("Statistics", "A p-value below 0.05 typically means...", ["The null is true", "Reject the null at the 5% level", "The effect is large", "The data is normal"], 1),
-    ("Statistics", "Standard deviation measures...", ["Central tendency", "Spread", "Skewness direction", "Sample count"], 1),
-    ("Statistics", "Which distribution is commonly used for binary outcomes?", ["Normal", "Bernoulli", "Poisson", "Uniform"], 1),
-    ("Statistics", "What does a confidence interval estimate?", ["A fixed population parameter", "A range of plausible parameter values", "Every sample value", "A probability of data errors"], 1),
-    ("React", "Which hook runs side effects?", ["useState", "useEffect", "useRef", "useContext"], 1),
-    ("React", "Props are...", ["Mutable component state", "Read-only inputs to a component", "A global store", "CSS rules"], 1),
-    ("React", "Why give list items a key?", ["Styling", "Efficient reconciliation", "Event handling", "Routing"], 1),
-    ("React", "What does useState return?", ["Only a setter", "A state value and setter", "A DOM element", "An API response"], 1),
-    ("React", "Which syntax passes a JavaScript expression in JSX?", ["[[...]]", "{{...}}", "{...}", "(...:)"], 2),
-    ("HTML", "Which element is semantic for navigation links?", ["<div>", "<nav>", "<span>", "<b>"], 1),
-    ("HTML", "Which attribute provides image alt text for accessibility?", ["title", "alt", "src", "name"], 1),
-    ("HTML", "Which element holds page metadata?", ["<body>", "<head>", "<footer>", "<main>"], 1),
-    ("HTML", "Which element creates a clickable hyperlink?", ["<link>", "<a>", "<href>", "<button>"], 1),
-    ("HTML", "Which attribute associates a label with a form control?", ["for", "name", "class", "href"], 0),
-    ("Git", "Which command creates and switches to a new branch?", ["git branch -d x", "git checkout -b x", "git merge x", "git stash x"], 1),
-    ("Git", "What does git clone do?", ["Copies a remote repo locally", "Deletes a branch", "Rewrites history", "Creates a tag"], 0),
-    ("Git", "Which command replays commits on top of another base?", ["git rebase", "git init", "git add", "git log"], 0),
-    ("Git", "Which command stages changes for the next commit?", ["git status", "git add", "git log", "git fetch"], 1),
-    ("Git", "Which command combines changes from another branch?", ["git merge", "git clean", "git reset --hard", "git blame"], 0),
-    ("Agile", "What is the primary purpose of a daily Scrum?", ["To report status to a manager", "To inspect progress and adapt the plan", "To assign every task for the sprint", "To approve completed releases"], 1),
-    ("Agile", "Who is responsible for ordering the Product Backlog to maximize value?", ["Scrum Master", "Developers", "Product Owner", "Project sponsor"], 2),
-    ("Agile", "What should a team do when it learns that a sprint goal is at risk?", ["Hide the issue until the sprint review", "Collaborate and adapt the work while keeping the goal in view", "Extend the sprint automatically", "Add more work without discussing it"], 1),
-    ("Agile", "What is the purpose of a sprint retrospective?", ["Demonstrate the increment to stakeholders", "Inspect how the team worked and identify improvements", "Reorder the Product Backlog", "Estimate the next release date"], 1),
-    ("Agile", "Which statement best describes an increment in Scrum?", ["A list of tasks planned for the next sprint", "A usable step toward the product goal that meets the Definition of Done", "A report of individual team performance", "A set of unreviewed features"], 1),
+    ("Python", "A data pipeline receives IDs [1, 2, 2, 3] and deduplicates them with a set. How many IDs remain?", ["2", "3", "4", "Error"], 1),
+    ("Python", "A service processes a very large log file one row at a time. Which keyword lets a helper produce rows without building a full list?", ["return", "yield", "lambda", "async"], 1),
+    ("Python", "You need to use a coordinate pair as a dictionary key in a caching helper. Which option is suitable?", ["list", "dict", "set", "tuple"], 3),
+    ("Python", "An API call may fail, and your job must handle that exception and continue. Which Python clause contains the handler?", ["try", "catch", "except", "finally"], 2),
+    ("Python", "A utility should accept any number of positional filter values. What does *args collect?", ["Keyword arguments", "Positional arguments", "A tuple of globals", "A dictionary"], 1),
+    ("SQL", "A sales report groups orders by region and must show only regions with at least 100 orders. Which clause filters the grouped results?", ["WHERE", "HAVING", "GROUP BY", "ORDER BY"], 1),
+    ("SQL", "A report must list every customer, including those with no orders. Which join keeps every row from the customers table?", ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "NATURAL JOIN"], 1),
+    ("SQL", "You are designing an orders table and need each row to have a unique, non-NULL identifier. Which constraint fits?", ["FOREIGN KEY", "PRIMARY KEY", "CHECK", "DEFAULT"], 1),
+    ("SQL", "A dashboard query repeats the same customer because of joined records. Which keyword returns each result row only once?", ["UNIQUE", "DISTINCT", "GROUP", "LIMIT"], 1),
+    ("SQL", "A data-quality report should count only rows where email is present. Which aggregate ignores NULL values in that column?", ["SUM", "COUNT", "MAX", "AVG"], 1),
+    ("JavaScript", "A bug report shows typeof null in a diagnostic log. What value will the log contain?", ["'null'", "'object'", "'undefined'", "'number'"], 1),
+    ("JavaScript", "A loop creates a callback for each item, and each callback must retain its own block-local index. Which declaration should you use?", ["var", "let", "function", "implicit global"], 1),
+    ("JavaScript", "A page loads three independent resources and should continue only when all have loaded. Which promise utility fits?", ["any promise resolves", "all promises resolve", "the first one rejects", "a timeout passes"], 1),
+    ("JavaScript", "An API returns the string \"5\", but your validation requires the number 5. Which operator checks both value and type?", ["=", "==", "===", "!="], 2),
+    ("JavaScript", "A task queue stores pending jobs in an array. Which method adds a new job at the end?", ["push()", "pop()", "shift()", "unshift()"], 0),
+    ("Machine Learning", "A housing team wants to estimate sale prices from property features. Which task should its model solve?", ["Spam detection", "Predicting house prices", "Labeling images", "Grouping customers"], 1),
+    ("Machine Learning", "A model scores 99% on training data but 62% on unseen customer data. What is the most likely issue?", ["High train, low test accuracy", "Low train and test accuracy", "Low train, high test accuracy", "Equal train and test accuracy"], 0),
+    ("Machine Learning", "A model performs well on training examples but poorly on validation examples. Which technique can help reduce overfitting?", ["Regularization", "Dropping the validation set", "Raising learning rate", "Adding noise labels"], 0),
+    ("Machine Learning", "Before deploying a classifier, a team holds out data it did not use for fitting. What does this split help evaluate?", ["To tune CSS", "To evaluate generalization", "To increase labels", "To reduce RAM usage"], 1),
+    ("Machine Learning", "A fraud team needs one metric that balances precision and recall when classes are imbalanced. Which is a reasonable choice?", ["F1 score", "Timezone", "Page count", "RGB value"], 0),
+    ("Statistics", "A sensor dataset contains a few extreme readings. Which measure better represents its typical value?", ["Mean", "Median", "Range", "Variance"], 1),
+    ("Statistics", "An experiment reports p = 0.03 with a 5% significance threshold. What is the usual decision about the null hypothesis?", ["The null is true", "Reject the null at the 5% level", "The effect is large", "The data is normal"], 1),
+    ("Statistics", "A quality report needs to describe how much measurements typically vary around their mean. Which measure should it use?", ["Central tendency", "Spread", "Skewness direction", "Sample count"], 1),
+    ("Statistics", "A service succeeds or fails on each independent request. Which distribution models one binary outcome?", ["Normal", "Bernoulli", "Poisson", "Uniform"], 1),
+    ("Statistics", "A poll estimates average customer satisfaction from a sample. What does its confidence interval communicate?", ["A fixed population parameter", "A range of plausible parameter values", "Every sample value", "A probability of data errors"], 1),
+    ("React", "A dashboard component must fetch updated metrics after its inputs change. Which hook is designed for side effects?", ["useState", "useEffect", "useRef", "useContext"], 1),
+    ("React", "A reusable profile card receives a user's name from its parent. How should the card treat that input?", ["Mutable component state", "Read-only inputs to a component", "A global store", "CSS rules"], 1),
+    ("React", "A task list reorders after updates, and React must preserve each task's identity. Why give list items stable keys?", ["Styling", "Efficient reconciliation", "Event handling", "Routing"], 1),
+    ("React", "A quantity control needs to display a value and update it after a click. What does useState return?", ["Only a setter", "A state value and setter", "A DOM element", "An API response"], 1),
+    ("React", "A component needs to show a user's name inside JSX markup. Which syntax embeds the JavaScript expression?", ["[[...]]", "{{...}}", "{...}", "(...:)"], 2),
+    ("HTML", "A page has a group of primary navigation links. Which semantic element best describes that region?", ["<div>", "<nav>", "<span>", "<b>"], 1),
+    ("HTML", "A product image conveys information to screen-reader users. Which attribute should contain its text alternative?", ["title", "alt", "src", "name"], 1),
+    ("HTML", "You are adding a page title and metadata that should not appear in the visible content. Which element contains them?", ["<body>", "<head>", "<footer>", "<main>"], 1),
+    ("HTML", "A user should be able to follow a link to a related help page. Which element creates that hyperlink?", ["<link>", "<a>", "<href>", "<button>"], 1),
+    ("HTML", "Clicking a form label should focus its email input. Which attribute links the label to the input's id?", ["for", "name", "class", "href"], 0),
+    ("Git", "You are starting an isolated feature and want to create and switch to its branch in one command. Which command fits?", ["git branch -d x", "git checkout -b x", "git merge x", "git stash x"], 1),
+    ("Git", "A new teammate needs a local copy of the team's remote repository. Which command should they run?", ["Copies a remote repo locally", "Deletes a branch", "Rewrites history", "Creates a tag"], 0),
+    ("Git", "Your feature branch should replay its commits on top of the latest main branch. Which command does that?", ["git rebase", "git init", "git add", "git log"], 0),
+    ("Git", "You have edited a file and want that change included in the next commit. Which command stages it?", ["git status", "git add", "git log", "git fetch"], 1),
+    ("Git", "A reviewed feature branch is ready, and you want to combine it with the current branch. Which command fits?", ["git merge", "git clean", "git reset --hard", "git blame"], 0),
+    ("Agile", "During a daily Scrum, the team finds its plan no longer reflects a blocker. What is the meeting primarily meant to help them do?", ["To report status to a manager", "To inspect progress and adapt the plan", "To assign every task for the sprint", "To approve completed releases"], 1),
+    ("Agile", "A team needs to order upcoming backlog work to maximize product value. Who is accountable for that ordering?", ["Scrum Master", "Developers", "Product Owner", "Project sponsor"], 2),
+    ("Agile", "Midway through a sprint, new information puts the sprint goal at risk. What should the team do?", ["Hide the issue until the sprint review", "Collaborate and adapt the work while keeping the goal in view", "Extend the sprint automatically", "Add more work without discussing it"], 1),
+    ("Agile", "After a sprint, the team wants to improve how it collaborates. Which event is intended for inspecting its way of working?", ["Demonstrate the increment to stakeholders", "Inspect how the team worked and identify improvements", "Reorder the Product Backlog", "Estimate the next release date"], 1),
+    ("Agile", "A team has completed work that meets its Definition of Done. Which description best fits the increment?", ["A list of tasks planned for the next sprint", "A usable step toward the product goal that meets the Definition of Done", "A report of individual team performance", "A set of unreviewed features"], 1),
 ]
 
 
@@ -75,13 +77,13 @@ STATIC_SKILLS = {q["skill"] for q in STATIC}
 
 
 def generic_questions(skill: str) -> List[Dict]:
-    """Offline fallback for skills that do not have a dedicated bank."""
+    """Scenario-style offline fallback for skills without a dedicated bank."""
     templates = [
-        ("What is a fundamental responsibility of working with {}?", ["Ignoring requirements", "Understanding core concepts and using them correctly", "Avoiding validation", "Working only from memory"], 1),
-        ("Which approach best shows practical knowledge of {}?", ["Using it without testing", "Applying it to a small real-world problem", "Copying solutions unchanged", "Skipping documentation"], 1),
-        ("How should a beginner validate work in {}?", ["By assuming it is correct", "Through tests, examples, and review", "By removing error messages", "By changing requirements"], 1),
-        ("What improves reliability when building with {}?", ["Unchecked inputs", "Clear structure, testing, and review", "Duplicated code", "Avoiding edge cases"], 1),
-        ("How should an experienced candidate approach a difficult {} problem?", ["Guess until it works", "Break it down, measure, debug, and document trade-offs", "Ignore constraints", "Skip the solution rationale"], 1),
+        ("A production task depends on {} and a requirement is unclear. What is the best first step?", ["Ignore the requirement", "Clarify the need and apply the relevant core concepts", "Avoid validating the result", "Rely only on memory"], 1),
+        ("Your team needs to use {} to solve a new customer problem. Which approach best demonstrates practical skill?", ["Use it without testing", "Apply it to a small realistic example", "Copy an unrelated solution unchanged", "Skip documenting decisions"], 1),
+        ("A change involving {} passes on your machine, but teammates need confidence before release. How should you validate it?", ["Assume it is correct", "Use tests, representative examples, and review", "Remove error messages", "Change the requirements"], 1),
+        ("A {} feature must handle varied user input reliably. What should you prioritize?", ["Unchecked inputs", "Clear structure, testing, and review", "Duplicated code", "Avoiding edge cases"], 1),
+        ("A difficult production issue involving {} has no obvious cause. What is the strongest response?", ["Guess until it works", "Break it down, measure, debug, and document trade-offs", "Ignore constraints", "Skip explaining the solution"], 1),
     ]
     return [
         {
@@ -99,15 +101,16 @@ def generic_questions(skill: str) -> List[Dict]:
 
 # ---------------------------------------------------------------- question bank
 def generate_questions(skill: str) -> List[Dict]:
-    prompt = f"""Write 12 multiple-choice questions that assess practical knowledge of "{skill}" for a job candidate.
+    prompt = f"""Write 12 multiple-choice questions that assess real-world job readiness in "{skill}".
 Exactly 4 questions at each difficulty:
- 1 = fundamentals every beginner should know
- 2 = applied, typical interview questions
- 3 = advanced: tricky edge cases, debugging, performance or design trade-offs
+ 1 = realistic everyday tasks using core concepts
+ 2 = workplace scenarios involving implementation, debugging, or trade-offs
+ 3 = complex production scenarios involving edge cases, performance, or design decisions
 Return ONLY a JSON array. Each item: {{"difficulty": 1|2|3, "question": string, "options": [4 strings],
 "answer": index 0-3 of the single correct option, "explanation": one sentence on why it is correct}}.
-Rules: self-contained questions, short code snippets only when needed, plausible distractors,
-no "all of the above" / "none of the above", vary the position of the correct option, no duplicates."""
+Rules: describe a concrete workplace situation and ask what action or diagnosis is best; avoid definition-only
+or trivia questions. Keep scenarios self-contained, use short code snippets only when useful, include plausible
+distractors, avoid "all of the above" / "none of the above", vary the correct option, and do not duplicate questions."""
     out = []
     items = gemini_json(prompt, temperature=0.7, timeout=90)
     if not isinstance(items, list):
@@ -174,7 +177,9 @@ def next_question(s: dict) -> Optional[dict]:
 
 def new_session(candidate_id: int, skill: str, pool: List[Dict]) -> dict:
     s = {"candidate_id": candidate_id, "skill": skill, "ability": 0.5, "trace": [0.5], "history": [],
-         "pool": {q["id"]: q for q in pool}, "asked": set(), "current": None}
+         "pool": {q["id"]: q for q in pool}, "asked": set(), "current": None,
+         "deadline": time.monotonic() + TIME_LIMIT_SECONDS,
+         "expires_at": time.time() + TIME_LIMIT_SECONDS}
     s["current"] = next_question(s)
     return s
 
@@ -223,14 +228,39 @@ def start_session(db, candidate_id: int, skill: str) -> dict:
     s = new_session(candidate_id, skill, ensure_pool(db, skill))
     sid = uuid.uuid4().hex
     SESSIONS[sid] = s
-    return {"session_id": sid, "question": _public(s["current"]), "progress": _progress(s)}
+    return {"session_id": sid, "question": _public(s["current"]), "progress": _progress(s),
+            "expires_at": s["expires_at"]}
 
 
-def submit_answer(db, session_id: str, question_id: str, answer: int) -> dict:
+def _finish_session(db, session_id: str, s: dict, expired: bool) -> dict:
     import models
+    result = summarize(s)
+    if result["total"] == 0:
+        result.update(score=0.0, level="Beginner")
+    db.add(models.AssessmentResult(candidate_id=s["candidate_id"], skill=s["skill"], correct=result["correct"],
+                                   total=result["total"], score=result["score"], level=result["level"],
+                                   confidence=result["confidence"]))
+    db.commit()
+    del SESSIONS[session_id]
+    return {"done": True, "expired": expired, "result": result,
+            "progress": {"answered": result["total"], "max": result["total"]}}
+
+
+def finish_session(db, session_id: str) -> dict:
     s = SESSIONS.get(session_id)
     if not s:
         raise KeyError("Test session expired. Start the test again.")
+    if time.monotonic() < s["deadline"]:
+        raise ValueError("The assessment time limit has not expired.")
+    return _finish_session(db, session_id, s, expired=True)
+
+
+def submit_answer(db, session_id: str, question_id: str, answer: int) -> dict:
+    s = SESSIONS.get(session_id)
+    if not s:
+        raise KeyError("Test session expired. Start the test again.")
+    if time.monotonic() >= s["deadline"]:
+        return _finish_session(db, session_id, s, expired=True)
     q = s["current"]
     if not q or q["id"] != question_id:
         raise ValueError("That is not the current question.")
@@ -243,12 +273,6 @@ def submit_answer(db, session_id: str, question_id: str, answer: int) -> dict:
     resp = {"correct": correct, "correct_answer": q["answer"], "explanation": q["explanation"]}
     nxt = None if is_done(s) else next_question(s)
     if nxt is None:
-        result = summarize(s)
-        db.add(models.AssessmentResult(candidate_id=s["candidate_id"], skill=s["skill"], correct=result["correct"],
-                                       total=result["total"], score=result["score"], level=result["level"],
-                                       confidence=result["confidence"]))
-        db.commit()
-        del SESSIONS[session_id]
-        return {**resp, "done": True, "result": result, "progress": {"answered": result["total"], "max": result["total"]}}
+        return {**resp, **_finish_session(db, session_id, s, expired=False)}
     s["current"] = nxt
     return {**resp, "done": False, "next_question": _public(nxt), "progress": _progress(s)}
